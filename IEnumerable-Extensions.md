@@ -95,7 +95,7 @@ List<int> numbers = new List<int> { 1, 2, 3, 4, 5 };
 
 int[] numbersArray = numbers.ToArray();
 
-// Result: [1, 2, 3, 4, 5]
+// Result: array[1, 2, 3, 4, 5]
 ```
 
 ## ToList
@@ -109,5 +109,5 @@ IEnumerable<int> numbers = new List<int> { 1, 2, 3, 4, 5 };
 
 List<int> numbersList = numbers.ToList();
 
-// Result: [1, 2, 3, 4, 5]
+// Result: list[1, 2, 3, 4, 5]
 ```
