@@ -63,5 +63,5 @@ using System.Collections.Generic;
 
 ICollection<int> numbers = new List<int> { 1, 2, 3 };
 IEnumerable<int> newNumbers = new List<int> { 3, 4, 5 };
-int count = numbers.AddRangeUnique(newNumbers); // Result: 1 (3 already exists, not added)
+int count = numbers.AddRangeUnique(newNumbers); // Result: 2 (4 and 5 are added)
 ```
