@@ -1,3 +1,188 @@
+# UtilityLibrary.Core
+
+## IsNullOrEmpty
+
+Checks if the array is null or empty.
+
+```csharp
+using UtilityLibrary.Core;
+
+int[] numbers = { 1, 2, 3, 4, 5 };
+
+bool isNullOrEmpty = numbers.IsNullOrEmpty();
+
+// Result: false
+```
+
+## IsEmpty
+
+Checks if the array is empty, throwing an exception if it is null.
+
+```csharp
+using UtilityLibrary.Core;
+
+int[] numbers = { 1, 2, 3, 4, 5 };
+
+bool isEmpty = numbers.IsEmpty();
+
+// Result: false
+```
+
+## WithinIndex
+
+Checks if the given index is within the bounds of the array.
+
+```csharp
+using UtilityLibrary.Core;
+
+int[] numbers = { 1, 2, 3, 4, 5 };
+
+bool withinIndex = numbers.WithinIndex(3);
+
+// Result: true
+```
+
+## WithinIndex (with dimension)
+
+Checks if the given index is within the bounds of the specified dimension of the array.
+
+```csharp
+using UtilityLibrary.Core;
+
+int[,] matrix = { { 1, 2, 3 }, { 4, 5, 6 } };
+
+bool withinIndex = matrix.WithinIndex(1, 2);
+
+// Result: true
+```
+
+## Swap
+
+Swaps the elements at the specified indices in the array.
+
+```csharp
+using UtilityLibrary.Core;
+
+int[] numbers = { 1, 2, 3, 4, 5 };
+
+numbers = numbers.Swap(1, 3);
+
+// Result: [1, 4, 3, 2, 5]
+```
+
+## Find
+
+Finds all elements in the array that match the conditions defined by the specified predicate.
+
+```csharp
+using UtilityLibrary.Core;
+
+int[] numbers = { 1, 2, 3, 4, 5 };
+
+List<int> evenNumbers = numbers.Find(x => x % 2 == 0);
+
+// Result: [2, 4]
+```
+
+## IndexOf
+
+Searches for the specified object and returns the index of its first occurrence in a one-dimensional array.
+
+```csharp
+using UtilityLibrary.Core;
+
+string[] names = { "John", "Doe", "Jane", "Doe" };
+
+int indexOfDoe = names.IndexOf("Doe");
+
+// Result: 1
+```
+
+## CombineArray
+
+Combines two arrays into one.
+
+```csharp
+using UtilityLibrary.Core;
+
+int[] firstArray = { 1, 2, 3 };
+int[] secondArray = { 4, 5, 6 };
+
+int[] combinedArray = firstArray.CombineArray(secondArray);
+
+// Result: [1, 2, 3, 4, 5, 6]
+```
+
+## ClearAt
+
+Clears the value at the specified index in the array.
+
+```csharp
+using UtilityLibrary.Core;
+
+int[] numbers = { 1, 2, 3, 4, 5 };
+
+numbers = numbers.ClearAt(2);
+
+// Result: [1, 2, 0, 4, 5]
+```
+
+## ClearAll
+
+Clears all values in the array.
+
+```csharp
+using UtilityLibrary.Core;
+
+int[] numbers = { 1, 2, 3, 4, 5 };
+
+numbers = numbers.ClearAll();
+
+// Result: [0, 0, 0, 0, 0]
+```
+
+## BlockCopy
+
+Copies a specified number of elements from a source array starting at a particular offset to a new array.
+
+```csharp
+using UtilityLibrary.Core;
+
+int[] numbers = { 1, 2, 3, 4, 5 };
+
+int[] copiedArray = numbers.BlockCopy(1, 3);
+
+// Result: [2, 3, 4]
+```
+
+## BlockCopy (Multiple)
+
+Copies elements from a source array into a collection of arrays, each of a specified length.
+
+```csharp
+using UtilityLibrary.Core;
+
+int[] numbers = { 1, 2, 3, 4, 5 };
+
+List<int[]> copiedArrays = numbers.BlockCopy(2).ToList();
+
+// Result: [[1, 2], [3, 4], [5]]
+```
+
+## AsObjects
+
+Converts an array of a specific type to an array of objects.
+
+```csharp
+using UtilityLibrary.Core;
+
+int[] numbers = { 1, 2, 3, 4, 5 };
+
+object[] objects = numbers.AsObjects();
+
+// Result: [1, 2, 3, 4, 5] (as objects)
+```
+
 # UtilityLibrary.Core.LinqReplacement
 
 ## First
