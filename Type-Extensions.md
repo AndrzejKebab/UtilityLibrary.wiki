@@ -1,4 +1,4 @@
-# TypeExtensions
+# UtilityLibrary.Core
 
 This utility library provides extension methods for the `Type` class to simplify common operations related to types.
 
