@@ -51,7 +51,7 @@ bool isNotEmpty = list.IsNotEmpty();
 // Result: isNotEmpty = true
 ```
 
-## Find
+## Has
 
 Determines whether the collection contains elements that match the conditions defined by the specified predicate.
 
