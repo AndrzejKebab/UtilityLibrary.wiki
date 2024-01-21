@@ -1,156 +1,179 @@
 # UtilityLibrary.Core
-## IDictionaryExtensions
 
-A set of extension methods to enhance the functionality of dictionaries in C#.
+## IsNullOrEmpty
 
-### Null / Empty Checks
+Checks if the `IDictionary` is null or empty.
 
-#### Generic Dictionary
-
-- **IsNullOrEmpty\<TKey, TValue\>**
 ```csharp
-IDictionary<string, int> myDictionary = null;
-bool result = myDictionary.IsNullOrEmpty();  // Returns true
+using UtilityLibrary.Core;
+using System;
+using System.Collections.Generic;
+
+IDictionary<string, int> dict1 = new Dictionary<string, int>();
+IDictionary<string, int> dict2 = null;
+
+bool isNullOrEmpty1 = dict1.IsNullOrEmpty();
+bool isNullOrEmpty2 = dict2.IsNullOrEmpty();
+
+// Result: isNullOrEmpty1 = false, isNullOrEmpty2 = true
 ```
 
-- **IsEmpty\<TKey, TValue\>**
+## IsEmpty
+
+Checks if the `IDictionary` is empty, throwing an exception if it is null.
+
 ```csharp
-IDictionary<string, int> myDictionary = new Dictionary<string, int>();
-bool result = myDictionary.IsEmpty();  // Returns true
+using UtilityLibrary.Core;
+using System;
+using System.Collections.Generic;
+
+IDictionary<string, int> dict = new Dictionary<string, int>();
+
+bool isEmpty = dict.IsEmpty();
+
+// Result: isEmpty = true
 ```
 
-#### Non-Generic Dictionary
+## Add
 
-- **IsNullOrEmpty**
+Adds a key-value pair to the `IDictionary`.
+
 ```csharp
-IDictionary myDictionary = null;
-bool result = myDictionary.IsNullOrEmpty();  // Returns true
+using UtilityLibrary.Core;
+using System;
+using System.Collections.Generic;
+
+Dictionary<string, int> dict = new Dictionary<string, int>();
+
+dict.Add("Key", 42);
 ```
 
-- **IsEmpty**
+## TryAdd
+
+Tries to add a key-value pair to the `IDictionary`. Returns `true` if added, `false` if the key already exists.
+
 ```csharp
-IDictionary myDictionary = new Hashtable();
-bool result = myDictionary.IsEmpty();  // Returns true
+using UtilityLibrary.Core;
+using System;
+using System.Collections.Generic;
+
+Dictionary<string, int> dict = new Dictionary<string, int>();
+
+bool success = dict.TryAdd(new KeyValuePair<string, int>("Key", 42));
 ```
 
-### Add T
+## TryAdd (Separate Key and Value)
 
-#### Generic Dictionary
+Tries to add a key-value pair to the `IDictionary`. Returns `true` if added, `false` if the key already exists.
 
-- **Add\<TKey, TValue\>**
 ```csharp
-Dictionary<string, int> myDictionary = new Dictionary<string, int>();
-myDictionary.Add("Key", 42);
+using UtilityLibrary.Core;
+using System;
+using System.Collections.Generic;
+
+Dictionary<string, int> dict = new Dictionary<string, int>();
+
+bool success = dict.TryAdd("Key", 42);
 ```
 
-- **TryAdd\<TKey, TValue\> (KeyValuePair)**
+## AddOrReplace
+
+Adds a key-value pair to the `IDictionary` or replaces the value if the key already exists.
+
 ```csharp
-Dictionary<string, int> myDictionary = new Dictionary<string, int>();
-bool success = myDictionary.TryAdd(new KeyValuePair<string, int>("Key", 42));
+using UtilityLibrary.Core;
+using System;
+using System.Collections.Generic;
+
+Dictionary<string, int> dict = new Dictionary<string, int>();
+
+dict.AddOrReplace("Key", 42);
 ```
 
-- **TryAdd\<TKey, TValue\> (Separate Key and Value)**
-```csharp
-Dictionary<string, int> myDictionary = new Dictionary<string, int>();
-bool success = myDictionary.TryAdd("Key", 42);
-```
+## AddRange
 
-- **AddOrReplace\<TKey, TValue\>**
-```csharp
-Dictionary<string, int> myDictionary = new Dictionary<string, int>();
-myDictionary.AddOrReplace("Key", 42);
-```
+Adds a range of key-value pairs to the `IDictionary`. Can replace existing values if specified.
 
-- **AddRange\<TKey, TValue\>**
 ```csharp
-Dictionary<string, int> myDictionary = new Dictionary<string, int>();
+using UtilityLibrary.Core;
+using System;
+using System.Collections.Generic;
+
+Dictionary<string, int> dict = new Dictionary<string, int>();
 var newValues = new Dictionary<string, int> { { "Key1", 42 }, { "Key2", 24 } };
-myDictionary.AddRange(newValues, replaceExisted: true);
+
+dict.AddRange(newValues, replaceExisted: true);
 ```
 
-### Add
+## Merge
 
-#### Non-Generic Dictionary
+Merges multiple dictionaries into one.
 
-- **TryAdd**
 ```csharp
-Hashtable myDictionary = new Hashtable();
-bool success = myDictionary.TryAdd("Key", "Value");
-```
+using UtilityLibrary.Core;
+using System;
+using System.Collections.Generic;
 
-- **AddOrReplace**
-```csharp
-Hashtable myDictionary = new Hashtable();
-myDictionary.AddOrReplace("Key", "Value");
-```
-
-- **AddRange**
-```csharp
-Hashtable myDictionary = new Hashtable();
-var newValues = new Hashtable { { "Key1", "Value1" }, { "Key2", "Value2" } };
-myDictionary.AddRange(newValues, replaceExisted: true);
-```
-
-### Merge T
-
-- **Merge\<TKey, TValue\>**
-```csharp
-Dictionary<string, int> myDictionary = new Dictionary<string, int>();
+Dictionary<string, int> dict = new Dictionary<string, int>();
 var dict1 = new Dictionary<string, int> { { "Key1", 42 } };
 var dict2 = new Dictionary<string, int> { { "Key2", 24 } };
-myDictionary.Merge(dict1, dict2);
+
+dict.Merge(dict1, dict2);
 ```
 
-### Get T
+## GetValue
 
-#### Generic Dictionary
+Gets the value associated with the specified key or a default value if the key is not present.
 
-- **GetValue\<TKey, TValue\>**
 ```csharp
-Dictionary<string, int> myDictionary = new Dictionary<string, int> { { "Key", 42 } };
-int value = myDictionary.GetValue("Key");  // Returns 42
-int defaultValue = myDictionary.GetValue("NonExistentKey", defaultValue: -1);  // Returns -1
+using UtilityLibrary.Core;
+using System;
+using System.Collections.Generic;
+
+Dictionary<string, int> dict = new Dictionary<string, int> { { "Key", 42 } };
+
+int value = dict.GetValue("Key");  // Returns 42
+int defaultValue = dict.GetValue("NonExistentKey", defaultValue: -1);  // Returns -1
 ```
 
-- **GetOrAdd\<TKey, TValue\>**
+## GetOrAdd
+
+Gets the value associated with the specified key or adds the key with a default value if not present.
+
 ```csharp
-Dictionary<string, int> myDictionary = new Dictionary<string, int>();
-int value = myDictionary.GetOrAdd("Key", defaultValue: 42);  // Returns 42, and "Key" is added with the default value
+using UtilityLibrary.Core;
+using System;
+using System.Collections.Generic;
+
+Dictionary<string, int> dict = new Dictionary<string, int>();
+
+int value = dict.GetOrAdd("Key", defaultValue: 42);  // Returns 42, and "Key" is added with the default value
 ```
 
-### Get
+## RemoveValue
 
-#### Non-Generic Dictionary
+Removes the first occurrence of a specific value from the `IDictionary<TKey, TValue>`.
 
-- **GetValue**
 ```csharp
-Hashtable myDictionary = new Hashtable { { "Key", "Value" } };
-object value = myDictionary.GetValue("Key");  // Returns "Value"
-object defaultValue = myDictionary.GetValue("NonExistentKey", defaultValue: "Default");  // Returns "Default"
+using UtilityLibrary.Core;
+using System;
+using System.Collections.Generic;
+
+Dictionary<string, int> dict = new Dictionary<string, int> { { "Key", 42 } };
+
+bool success = dict.RemoveValue(42);
 ```
 
-- **GetOrAdd**
+## RemoveValue
+
+Removes the first occurrence of a specific value from the `IDictionary`.
+
 ```csharp
-Hashtable myDictionary = new Hashtable();
-object value = myDictionary.GetOrAdd("Key", defaultValue: "Value");  // Returns "Value", and "Key" is added with the default value
-```
+using UtilityLibrary.Core;
+using System;
+using System.Collections;
 
-### Remove T
+Hashtable dict = new Hashtable { { "Key", "Value" } };
 
-#### Generic Dictionary
-
-- **RemoveValue\<TKey, TValue\>**
-```csharp
-Dictionary<string, int> myDictionary = new Dictionary<string, int> { { "Key", 42 } };
-bool success = myDictionary.RemoveValue(42);  // Removes the key-value pair and returns true
-```
-
-### Remove
-
-#### Non-Generic Dictionary
-
-- **RemoveValue\<TValue\>**
-```csharp
-Hashtable myDictionary = new Hashtable { { "Key", "Value" } };
-bool success = myDictionary.RemoveValue("Value");  // Removes the key-value pair and returns true
+bool success = dict.RemoveValue("Value");
 ```
