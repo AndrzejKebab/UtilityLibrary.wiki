@@ -99,19 +99,40 @@ List<int> result = list.FindAll(x => x > 2);
 // Result: result = [3, 4, 5]
 ```
 
-## Except / Without
+## Except
 
-Produces the set difference of two sequences or filters a sequence based on a predicate.
+Produces the set difference of two sequences by using the default equality comparer to compare values.
 
 ```csharp
 using UtilityLibrary.Core;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
-List<int> list = new List<int> { 1, 2, 3, 4, 5 };
+List<int> source = new List<int> { 1, 2, 3, 4, 5 };
+List<int> args = new List<int> { 3, 4, 5, 6, 7 };
 
-IEnumerable<int> result1 = list.Except(2, 4); // Result: [1, 3, 5]
-IEnumerable<int> result2 = list.Without(3);   // Result: [1, 2, 4, 5]
+IEnumerable<int> result = source.Except(args);
+
+// Result: result = [1, 2]
+```
+
+## Without
+
+Filters a sequence of values based on a predicate. In this case, the predicate is a function that identifies the item that should be excluded.
+
+```csharp
+using UtilityLibrary.Core;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+List<int> source = new List<int> { 1, 2, 3, 4, 5 };
+int item = 3;
+
+IEnumerable<int> result = source.Without(item);
+
+// Result: result = [1, 2, 4, 5]
 ```
 
 ## Convert to Dictionary
