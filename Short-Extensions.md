@@ -1,5 +1,4 @@
 # UtilityLibrary.Core
-## Short Extensions
 
 This utility library provides extension methods for short values to perform various operations.
 
