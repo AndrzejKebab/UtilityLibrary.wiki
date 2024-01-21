@@ -11,7 +11,12 @@ Performs a logical AND operation on two boolean values.
 ```csharp
 using UtilityLibrary.Core;
 
-bool result = true.And(false);
+bool firstCondition = true;
+bool secondCondition = false;
+
+bool result = firstCondition.And(secondCondition);
+
+// Result: false
 ```
 
 #### Parameters
@@ -32,7 +37,12 @@ Performs a logical OR operation on two boolean values.
 ```csharp
 using UtilityLibrary.Core;
 
-bool result = true.Or(false);
+bool firstCondition = true;
+bool secondCondition = false;
+
+bool result = firstCondition.Or(secondCondition);
+
+// Result: true
 ```
 
 #### Parameters
@@ -53,7 +63,12 @@ Performs a logical AND operation on the first boolean value and the logical NOT 
 ```csharp
 using UtilityLibrary.Core;
 
-bool result = true.AndNot(false);
+bool firstCondition = true;
+bool secondCondition = false;
+
+bool result = firstCondition.AndNot(secondCondition);
+
+// Result: true
 ```
 
 #### Parameters
@@ -74,7 +89,12 @@ Performs a logical OR operation on the first boolean value and the logical NOT o
 ```csharp
 using UtilityLibrary.Core;
 
-bool result = true.OrNot(false);
+bool firstCondition = true;
+bool secondCondition = false;
+
+bool result = firstCondition.OrNot(secondCondition);
+
+// Result: true
 ```
 
 #### Parameters
@@ -95,7 +115,12 @@ Performs a logical XOR operation on two boolean values.
 ```csharp
 using UtilityLibrary.Core;
 
-bool result = true.Xor(false);
+bool firstCondition = true;
+bool secondCondition = false;
+
+bool result = firstCondition.Xor(secondCondition);
+
+// Result: true
 ```
 
 #### Parameters
