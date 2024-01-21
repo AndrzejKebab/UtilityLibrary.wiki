@@ -4,8 +4,6 @@ This utility library provides extension methods for boolean operations, allowing
 
 ## And
 
-### `And`
-
 Performs a logical AND operation on two boolean values.
 
 ```csharp
@@ -29,8 +27,6 @@ bool result = firstCondition.And(secondCondition);
 - bool: The result of the logical AND operation.
 
 ## Or
-
-### `Or`
 
 Performs a logical OR operation on two boolean values.
 
@@ -56,8 +52,6 @@ bool result = firstCondition.Or(secondCondition);
 
 ## AndNot
 
-### `AndNot`
-
 Performs a logical AND operation on the first boolean value and the logical NOT of the second boolean value.
 
 ```csharp
@@ -82,8 +76,6 @@ bool result = firstCondition.AndNot(secondCondition);
 
 ## OrNot
 
-### `OrNot`
-
 Performs a logical OR operation on the first boolean value and the logical NOT of the second boolean value.
 
 ```csharp
@@ -107,8 +99,6 @@ bool result = firstCondition.OrNot(secondCondition);
 - bool: The result of the logical OR operation.
 
 ## Xor
-
-### `Xor`
 
 Performs a logical XOR operation on two boolean values.
 
