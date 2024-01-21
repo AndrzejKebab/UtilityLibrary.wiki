@@ -1,5 +1,4 @@
 # UtilityLibrary.Core 
-## String Extensions
 
 This C# utility library provides a set of extension methods for string manipulation and conversion. Below is a list of available extension methods categorized by their functionality.
 
