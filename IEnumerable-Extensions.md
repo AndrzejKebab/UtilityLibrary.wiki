@@ -1,3 +1,168 @@
+# UtilityLibrary.Core
+
+## IsNullOrEmpty
+
+Checks if the `IEnumerable` is null or empty.
+
+```csharp
+using UtilityLibrary.Core;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+List<int> list1 = new List<int>();
+List<int> list2 = null;
+
+bool isNullOrEmpty1 = list1.IsNullOrEmpty();
+bool isNullOrEmpty2 = list2.IsNullOrEmpty();
+
+// Result: isNullOrEmpty1 = true, isNullOrEmpty2 = true
+```
+
+## IsEmpty
+
+Checks if the `IEnumerable` is empty, throwing an exception if it is null.
+
+```csharp
+using UtilityLibrary.Core;
+using System;
+using System.Collections.Generic;
+
+List<int> list = new List<int>();
+
+bool isEmpty = list.IsEmpty();
+
+// Result: isEmpty = true
+```
+
+## IsNotEmpty
+
+Checks if the `IEnumerable` is not empty.
+
+```csharp
+using UtilityLibrary.Core;
+using System;
+using System.Collections.Generic;
+
+List<int> list = new List<int> { 1, 2, 3 };
+
+bool isNotEmpty = list.IsNotEmpty();
+
+// Result: isNotEmpty = true
+```
+
+## Find
+
+Determines whether the collection contains elements that match the conditions defined by the specified predicate.
+
+```csharp
+using UtilityLibrary.Core;
+using System;
+using System.Collections.Generic;
+
+List<int> list = new List<int> { 1, 2, 3, 4, 5 };
+
+int result = list.Has(x => x > 3);
+
+// Result: result = 4
+```
+
+## Find (First Occurrence)
+
+Searches for an element that matches the conditions defined by the specified predicate, and returns the first occurrence within the entire `IEnumerable`.
+
+```csharp
+using UtilityLibrary.Core;
+using System;
+using System.Collections.Generic;
+
+List<int> list = new List<int> { 1, 2, 3, 4, 5 };
+
+int result = list.Find(x => x > 3);
+
+// Result: result = 4
+```
+
+## FindAll
+
+Retrieves all the elements that match the conditions defined by the specified predicate.
+
+```csharp
+using UtilityLibrary.Core;
+using System;
+using System.Collections.Generic;
+
+List<int> list = new List<int> { 1, 2, 3, 4, 5 };
+
+List<int> result = list.FindAll(x => x > 2);
+
+// Result: result = [3, 4, 5]
+```
+
+## Except / Without
+
+Produces the set difference of two sequences or filters a sequence based on a predicate.
+
+```csharp
+using UtilityLibrary.Core;
+using System;
+using System.Collections.Generic;
+
+List<int> list = new List<int> { 1, 2, 3, 4, 5 };
+
+IEnumerable<int> result1 = list.Except(2, 4); // Result: [1, 3, 5]
+IEnumerable<int> result2 = list.Without(3);   // Result: [1, 2, 4, 5]
+```
+
+## Convert to Dictionary
+
+Converts a sequence of value tuples to a `Dictionary`.
+
+```csharp
+using UtilityLibrary.Core;
+using System;
+using System.Collections.Generic;
+
+IEnumerable<(string, int)> values = new List<(string, int)> { ("One", 1), ("Two", 2) };
+
+Dictionary<string, int> result = values.ToDictionary();
+
+// Result: result = { "One": 1, "Two": 2 }
+```
+
+## IsEquivalentTo
+
+Determines whether two sequences are equivalent by comparing their elements using the default equality comparer.
+
+```csharp
+using UtilityLibrary.Core;
+using System;
+using System.Collections.Generic;
+
+List<int> list1 = new List<int> { 1, 2, 3 };
+List<int> list2 = new List<int> { 3, 2, 1 };
+
+bool isEquivalent = list1.IsEquivalentTo(list2);
+
+// Result: isEquivalent = true
+```
+
+## ToHashSet
+
+Converts a sequence to a `HashSet`.
+
+```csharp
+using UtilityLibrary.Core;
+using System;
+using System.Collections.Generic;
+
+List<int> list = new List<int> { 1, 2, 3, 4, 5 };
+
+HashSet<int> result = list.ToHashSet();
+
+// Result: result = { 1, 2, 3, 4, 5 }
+```
+
 # UtilityLibrary.Core.LinqReplacement
 
 ## Any
