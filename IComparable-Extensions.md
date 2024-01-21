@@ -1,4 +1,4 @@
-# IComparableExtensions
+# UtilityLibrary.Core
 
 This utility library provides extension methods for types implementing `IComparable<T>` to simplify common comparison operations.
 
