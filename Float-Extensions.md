@@ -170,43 +170,43 @@ float result = value.Clamp(min, max);
 
 ### `RoundDecimalPoints`
 
-Rounds a decimal value to a specified number of decimal points.
+Rounds a float value to a specified number of decimal points.
 
 ```csharp
 using UtilityLibrary.Core;
 
-decimal value = 123.4567m;
+float value = 123.4567f;
 int decimalPoints = 2;
-decimal result = value.RoundDecimalPoints(decimalPoints);
+float result = value.RoundDecimalPoints(decimalPoints);
 ```
 
 #### Parameters
 
-- `value` (decimal): The decimal value to round.
+- `value` (float): The float value to round.
 - `decimalPoints` (int): The number of decimal points to round to.
 
 #### Returns
 
-- decimal: The rounded decimal value.
+- float: The rounded float value.
 
 ### `RoundToTwoDecimalPoints`
 
-Rounds a decimal value to two decimal points.
+Rounds a float value to two decimal points.
 
 ```csharp
 using UtilityLibrary.Core;
 
-decimal value = 123.4567m;
-decimal result = value.RoundToTwoDecimalPoints();
+float value = 123.4567f;
+float result = value.RoundToTwoDecimalPoints();
 ```
 
 #### Parameters
 
-- `value` (decimal): The decimal value to round.
+- `value` (float): The float value to round.
 
 #### Returns
 
-- decimal: The rounded decimal value.
+- float: The rounded float value.
 
 ## Range
 
@@ -292,7 +292,9 @@ TimeSpan result = value.ToHours();
 
 #### Parameters
 
-- `value` (float): The float value to convert.
+- `value` (float):
+
+ The float value to convert.
 
 #### Returns
 
@@ -322,11 +324,9 @@ TimeSpan result = value.ToMinutes();
 Converts a float value to a TimeSpan representing seconds.
 
 ```csharp
-using
+using UtilityLibrary.Core;
 
- UtilityLibrary.Core;
-
-float value = 120.0f;
+float value = 120.5f;
 TimeSpan result = value.ToSeconds();
 ```
 
@@ -345,7 +345,7 @@ Converts a float value to a TimeSpan representing milliseconds.
 ```csharp
 using UtilityLibrary.Core;
 
-float value = 500.0f;
+float value = 1500.75f;
 TimeSpan result = value.ToMilliseconds();
 ```
 
