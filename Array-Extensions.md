@@ -83,5 +83,3 @@ bool containsEvenNumber = numbers.Contains(x => x % 2 == 0);
 
 // Result: true
 ```
-
-These examples showcase the usage of each method in different scenarios, making it clear how to apply them in various situations.
