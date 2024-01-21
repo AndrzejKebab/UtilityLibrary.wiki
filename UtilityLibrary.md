@@ -1,5 +1,3 @@
-# UtilityLibrary
-
 Welcome to the `UtilityLibrary.Core`, a collection of extension methods designed to enhance and simplify working with various types in C#.
 
 ## Overview
