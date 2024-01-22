@@ -794,3 +794,24 @@ Console.WriteLine($"Result of the logical OR NOT operation with a function takin
 
 **Returns:**
 - bool: The result of the logical OR NOT operation.
+
+## Xor
+### `Xor`
+Performs a logical XOR operation on two boolean values.
+```csharp
+using UtilityLibrary.Core;
+
+bool result = true.Xor(false);
+bool firstCondition = true;
+bool secondCondition = false;
+
+bool result = firstCondition.Xor(secondCondition);
+
+// Result: true
+```
+
+#### Parameters
+- `boolean` (bool): The first boolean value.
+- `other` (bool): The second boolean value.
+#### Returns
+- bool: The result of the logical XOR operation.
