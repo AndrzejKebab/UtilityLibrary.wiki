@@ -198,6 +198,7 @@ intArray.Sort((a, b) => a.CompareTo(b));
 
 // Displaying the sorted array
 Console.WriteLine($"Sorted array: {string.Join(", ", intArray)}");
+// Output: Sorted array: 1, 2, 4, 7, 9
 ```
 
 **Parameters:**
@@ -220,6 +221,7 @@ stringArray.Sort(1, 3, StringComparer.Length);
 
 // Displaying the sorted array
 Console.WriteLine($"Sorted array: {string.Join(", ", stringArray)}");
+// Output: Sorted array: grape, apple, orange, banana
 ```
 
 **Parameters:**
@@ -244,6 +246,7 @@ charArray.RandSort();
 
 // Displaying the array with elements in random order
 Console.WriteLine($"Array with elements in random order: {string.Join(", ", charArray)}");
+// Output: Array with elements in random order: b, e, a, d, c
 ```
 
 **Parameters:**
