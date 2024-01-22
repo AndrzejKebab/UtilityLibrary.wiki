@@ -7,117 +7,210 @@ This utility library provides extension methods for boolean operations, allowing
 Performs a logical AND operation on two boolean values.
 
 ```csharp
-using UtilityLibrary.Core;
-
+// Example boolean values
 bool firstCondition = true;
 bool secondCondition = false;
 
+// Using the And method to perform a logical AND operation
 bool result = firstCondition.And(secondCondition);
 
-// Result: false
+// Displaying the result
+Console.WriteLine($"Result of the logical AND operation: {result}");
 ```
 
-#### Parameters
-
+**Parameters:**
 - `boolean` (bool): The first boolean value.
 - `other` (bool): The second boolean value.
 
-#### Returns
-
+**Returns:**
 - bool: The result of the logical AND operation.
 
-## Or
+### And(Func<bool> other)
 
-Performs a logical OR operation on two boolean values.
-
-```csharp
-using UtilityLibrary.Core;
-
-bool firstCondition = true;
-bool secondCondition = false;
-
-bool result = firstCondition.Or(secondCondition);
-
-// Result: true
-```
-
-#### Parameters
-
-- `boolean` (bool): The first boolean value.
-- `other` (bool): The second boolean value.
-
-#### Returns
-
-- bool: The result of the logical OR operation.
-
-## AndNot
-
-Performs a logical AND operation on the first boolean value and the logical NOT of the second boolean value.
+Performs a logical AND operation on the first boolean value and a function returning a boolean.
 
 ```csharp
-using UtilityLibrary.Core;
-
+// Example boolean value
 bool firstCondition = true;
-bool secondCondition = false;
 
-bool result = firstCondition.AndNot(secondCondition);
+// Example function that returns a boolean
+bool SomeFunction() => /* Some logic */;
 
-// Result: true
+// Using the And method to perform a logical AND operation with a function
+bool result = firstCondition.And(() => SomeFunction());
+
+// Displaying the result
+Console.WriteLine($"Result of the logical AND operation with a function: {result}");
 ```
 
-#### Parameters
-
+**Parameters:**
 - `boolean` (bool): The first boolean value.
-- `other` (bool): The second boolean value.
+- `other` (Func): A function returning a boolean.
 
-#### Returns
-
+**Returns:**
 - bool: The result of the logical AND operation.
 
-## OrNot
+### And<T>(Func<T, bool> other, T value)
 
-Performs a logical OR operation on the first boolean value and the logical NOT of the second boolean value.
-
-```csharp
-using UtilityLibrary.Core;
-
-bool firstCondition = true;
-bool secondCondition = false;
-
-bool result = firstCondition.OrNot(secondCondition);
-
-// Result: true
-```
-
-#### Parameters
-
-- `boolean` (bool): The first boolean value.
-- `other` (bool): The second boolean value.
-
-#### Returns
-
-- bool: The result of the logical OR operation.
-
-## Xor
-
-Performs a logical XOR operation on two boolean values.
+Performs a logical AND operation on the first boolean value and a function taking one parameter and returning a boolean.
 
 ```csharp
-using UtilityLibrary.Core;
-
+// Example boolean value
 bool firstCondition = true;
-bool secondCondition = false;
 
-bool result = firstCondition.Xor(secondCondition);
+// Example function that takes one parameter and returns a boolean
+bool SomeFunction(int parameter) => /* Some logic based on the parameter */;
 
-// Result: true
+// Example parameter value
+int parameterValue = 42;
+
+// Using the And method to perform a logical AND operation with a function taking one parameter
+bool result = firstCondition.And(SomeFunction, parameterValue);
+
+// Displaying the result
+Console.WriteLine($"Result of the logical AND operation with a function taking one parameter: {result}");
 ```
 
-#### Parameters
-
+**Parameters:**
 - `boolean` (bool): The first boolean value.
-- `other` (bool): The second boolean value.
+- `other` (Func<T, bool>): A function taking one parameter and returning a boolean.
+- `value` (T): The parameter for the function.
 
-#### Returns
+**Returns:**
+- bool: The result of the logical AND operation.
 
-- bool: The result of the logical XOR operation.
+### And<T1, T2>(Func<T1, T2, bool> other, T1 value1, T2 value2)
+
+Performs a logical AND operation on the first boolean value and a function taking two parameters and returning a boolean.
+
+```csharp
+// Example boolean value
+bool firstCondition = true;
+
+// Example function that takes two parameters and returns a boolean
+bool SomeFunction(int param1, string param2) => /* Some logic based on the parameters */;
+
+// Example parameter values
+int param1 = 42;
+string param2 = "Hello";
+
+// Using the And method to perform a logical AND operation with a function taking two parameters
+bool result = firstCondition.And(SomeFunction, param1, param2);
+
+// Displaying the result
+Console.WriteLine($"Result of the logical AND operation with a function taking two parameters: {result}");
+```
+
+**Parameters:**
+- `boolean` (bool): The first boolean value.
+- `other` (Func<T1, T2, bool>): A function taking two parameters and returning a boolean.
+- `value1` (T1): The first parameter for the function.
+- `value2` (T2): The second parameter for the function.
+
+**Returns:**
+- bool: The result of the logical AND operation.
+
+### And<T1, T2, T3>(Func<T1, T2, T3, bool> other, T1 value1, T2 value2, T3 value3)
+
+Performs a logical AND operation on the first boolean value and a function taking three parameters and returning a boolean.
+
+```csharp
+// Example boolean value
+bool firstCondition = true;
+
+// Example function that takes three parameters and returns a boolean
+bool SomeFunction(double param1, bool param2, char param3) => /* Some logic based on the parameters */;
+
+// Example parameter values
+double param1 = 3.14;
+bool param2 = true;
+char param3 = 'A';
+
+// Using the And method to perform a logical AND operation with a function taking three parameters
+bool result = firstCondition.And(SomeFunction, param1, param2, param3);
+
+// Displaying the result
+Console.WriteLine($"Result of the logical AND operation with a function taking three parameters: {result}");
+```
+
+**Parameters:**
+- `boolean` (bool): The first boolean value.
+- `other` (Func<T1, T2, T3, bool>): A function taking three parameters and returning a boolean.
+- `value1` (T1): The first parameter for the function.
+- `value2` (T2): The second parameter for the function.
+- `value3` (T3): The third parameter for the function.
+
+**Returns:**
+- bool: The result of the logical AND operation.
+
+### And<T1, T2, T3, T4>(Func<T1, T2, T3, T4, bool> other, T1 value1, T2 value2, T3 value3, T4 value4)
+
+Performs a logical AND operation on the first boolean value and a function taking four parameters and returning a boolean.
+
+```csharp
+// Example boolean value
+bool firstCondition = true;
+
+// Example function that takes three parameters and returns a boolean
+bool SomeFunction(double param1, bool param2, char param3) => /* Some logic based on the parameters */;
+
+// Example parameter values
+double param1 = 3.14;
+bool param2 = true;
+char param3 = 'A';
+
+// Using the And method to perform a logical AND operation with a function taking three parameters
+bool result = firstCondition.And(SomeFunction, param1, param2, param3);
+
+// Displaying the result
+Console.WriteLine($"Result of the logical AND operation with a function taking three parameters: {result}");
+```
+
+**Parameters:**
+- `boolean` (bool): The first boolean value.
+- `other` (Func<T1, T2, T3, T4, bool>): A function taking four parameters and returning a boolean.
+- `value1` (T1): The first parameter for the function.
+- `value2` (T2): The second parameter for the function.
+- `value3` (T3): The third parameter for the function.
+- `value4` (T4): The fourth parameter for the function.
+
+**Returns:**
+- bool: The result of the logical AND operation.
+
+### And<T1, T2, T3, T4, T5>(Func<T1, T2, T3, T4, T5, bool> other, T1 value1, T2 value2, T3 value3, T4 value4, T5 value5)
+
+Performs a logical AND operation on the first boolean value and a function taking five parameters and returning a boolean.
+
+```csharp
+// Example boolean value
+bool firstCondition = true;
+
+// Example function that takes five parameters and returns a boolean
+bool SomeFunction(char param1, int param2, string param3, double param4, bool param5) => /* Some logic based on the parameters */;
+
+// Example parameter values
+char param1 = 'A';
+int param2 = 42;
+string param3 = "Hello";
+double param4 = 3.14;
+bool param5 = true;
+
+// Using the And method to perform a logical AND operation with a function taking five parameters
+bool result = firstCondition.And(SomeFunction, param1, param2, param3, param4, param5);
+
+// Displaying the result
+Console.WriteLine($"Result of the logical AND operation with a function taking five parameters: {result}");
+```
+
+**Parameters:**
+- `boolean` (bool): The first boolean value.
+- `other` (Func<T1, T2, T3, T4, T5, bool>): A function taking five parameters and returning a boolean.
+- `value1` (T1): The first parameter for the function.
+- `value2` (T2): The second parameter for the function.
+- `value3` (T3): The third parameter for the function.
+- `value4` (T4): The fourth parameter for the function.
+- `value5` (T5): The fifth parameter for the function.
+
+**Returns:**
+- bool: The result of the logical AND operation.
+```
