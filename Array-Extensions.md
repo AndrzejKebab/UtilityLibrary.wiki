@@ -268,3 +268,72 @@ bool containsEvenNumber = numbers.Contains(x => x % 2 == 0);
 
 // Result: true
 ```
+
+## Sort
+
+### Sort\<T>(Comparison\<T> comparison)
+
+Sorts the elements in the entire array using the specified comparison.
+
+```csharp
+// Example array of integers
+int[] intArray = { 4, 2, 7, 1, 9 };
+
+// Using the Sort method to sort the array with a custom comparison
+intArray.Sort((a, b) => a.CompareTo(b));
+
+// Displaying the sorted array
+Console.WriteLine($"Sorted array: {string.Join(", ", intArray)}");
+```
+
+**Parameters:**
+- `array` (T[]): The one-dimensional array to sort.
+- `comparison` (Comparison\<T>): The comparison to use when comparing elements.
+
+**Returns:**
+- T[]: The sorted array.
+
+### Sort\<T>(int index, int length, IComparer\<T> comparer)
+
+Sorts a range of elements in the array using the specified comparer.
+
+```csharp
+// Example array of strings
+string[] stringArray = { "apple", "orange", "banana", "grape" };
+
+// Using the Sort method to sort a specific range with a custom comparer
+stringArray.Sort(1, 3, StringComparer.Length);
+
+// Displaying the sorted array
+Console.WriteLine($"Sorted array: {string.Join(", ", stringArray)}");
+```
+
+**Parameters:**
+- `array` (T[]): The one-dimensional array to sort.
+- `index` (int): The zero-based starting index of the range to sort.
+- `length` (int): The length of the range to sort.
+- `comparer` (IComparer\<T>): The comparer to use when comparing elements.
+
+**Returns:**
+- T[]: The sorted array.
+
+### RandSort\<T>()
+
+Sorts the elements in the array in random order.
+
+```csharp
+// Example array of characters
+char[] charArray = { 'a', 'b', 'c', 'd', 'e' };
+
+// Using the RandSort method to sort the array in random order
+charArray.RandSort();
+
+// Displaying the array with elements in random order
+Console.WriteLine($"Array with elements in random order: {string.Join(", ", charArray)}");
+```
+
+**Parameters:**
+- `array` (T[]): The one-dimensional array to sort randomly.
+
+**Returns:**
+- T[]: The array with elements in random order.
