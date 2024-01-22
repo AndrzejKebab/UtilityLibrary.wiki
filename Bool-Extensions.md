@@ -213,7 +213,6 @@ Console.WriteLine($"Result of the logical AND operation with a function taking f
 
 **Returns:**
 - bool: The result of the logical AND operation.
-```
 
 ## AndNot
 
