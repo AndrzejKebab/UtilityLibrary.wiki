@@ -155,3 +155,161 @@ bool isNumber = numericStr.IsNumber(); // Returns true
 string strToReverse = "example";
 string reversedStr = strToReverse.Reverse(); // Returns "elpmaxe"
 ```
+
+## Regex
+
+### IsMatch(string pattern)
+
+Checks if the string matches the given pattern.
+
+```csharp
+// Example usage with a string
+string stringValue = "Hello123";
+bool isMatch = stringValue.IsMatch("^[A-Za-z]+$");
+Console.WriteLine($"Is match: {isMatch}");
+// Output: Is match: False
+```
+
+**Parameters:**
+- `value` (string): The string to check.
+- `pattern` (string): The pattern to match.
+
+**Returns:**
+- bool: True if the string matches the pattern, false otherwise.
+
+### IsMatch(Regex regex)
+
+Checks if the string matches the given Regex.
+
+```csharp
+// Example usage with a string
+string stringValue = "Hello123";
+Regex regex = new Regex("^[A-Za-z]+$");
+bool isMatch = stringValue.IsMatch(regex);
+Console.WriteLine($"Is match: {isMatch}");
+// Output: Is match: False
+```
+
+**Parameters:**
+- `value` (string): The string to check.
+- `regex` (Regex): The Regex to match.
+
+**Returns:**
+- bool: True if the string matches the Regex, false otherwise.
+
+### Match(string pattern)
+
+Returns the first match of the pattern in the string.
+
+```csharp
+// Example usage with a string
+string stringValue = "Hello123";
+string matchValue = stringValue.Match("\\d+");
+Console.WriteLine($"Match value: {matchValue}");
+// Output: Match value: 123
+```
+
+**Parameters:**
+- `value` (string): The string to search.
+- `pattern` (string): The pattern to match.
+
+**Returns:**
+- string: The first match of the pattern in the string.
+
+### Match(Regex regex)
+
+Returns the first match of the Regex in the string.
+
+```csharp
+// Example usage with a string
+string stringValue = "Hello123";
+Regex regex = new Regex("\\d+");
+string matchValue = stringValue.Match(regex);
+Console.WriteLine($"Match value: {matchValue}");
+// Output: Match value: 123
+```
+
+**Parameters:**
+- `value` (string): The string to search.
+- `regex` (Regex): The Regex to match.
+
+**Returns:**
+- string: The first match of the Regex in the string.
+
+### Matches(string regexPattern)
+
+Returns all matches of the pattern in the string.
+
+```csharp
+// Example usage with a string
+string stringValue = "abc123def456";
+MatchCollection matches = stringValue.Matches("\\d+");
+Console.WriteLine($"Number of matches: {matches.Count}");
+// Output: Number of matches: 2
+```
+
+**Parameters:**
+- `value` (string): The string to search.
+- `regexPattern` (string): The pattern to match.
+
+**Returns:**
+- MatchCollection: All matches of the pattern in the string.
+
+### Matches(string regexPattern, RegexOptions options)
+
+Returns all matches of the pattern in the string with the specified options.
+
+```csharp
+// Example usage with a string
+string stringValue = "abc123def456";
+MatchCollection matches = stringValue.Matches("\\d+", RegexOptions.IgnoreCase);
+Console.WriteLine($"Number of matches: {matches.Count}");
+// Output: Number of matches: 2
+```
+
+**Parameters:**
+- `value` (string): The string to search.
+- `regexPattern` (string): The pattern to match.
+- `options` (RegexOptions): The options to use when matching.
+
+**Returns:**
+- MatchCollection: All matches of the pattern in the string with the specified options.
+
+### MatchValues(string regexPattern)
+
+Returns all match values of the pattern in the string.
+
+```csharp
+// Example usage with a string
+string stringValue = "abc123def456";
+IEnumerable<string> matchValues = stringValue.MatchValues("\\d+");
+Console.WriteLine($"Match values: {string.Join(", ", matchValues)}");
+// Output: Match values: 123, 456
+```
+
+**Parameters:**
+- `value` (string): The string to search.
+- `regexPattern` (string): The pattern to match.
+
+**Returns:**
+- IEnumerable\<string>: All match values of the pattern in the string.
+
+### MatchValues(string regexPattern, RegexOptions options)
+
+Returns all match values of the pattern in the string with the specified options.
+
+```csharp
+// Example usage with a string
+string stringValue = "abc123def456";
+IEnumerable<string> matchValues = stringValue.MatchValues("\\d+", RegexOptions.IgnoreCase);
+Console.WriteLine($"Match values: {string.Join(", ", matchValues)}");
+// Output: Match values: 123, 456
+```
+
+**Parameters:**
+- `value` (string): The string to search.
+- `regexPattern` (string): The pattern to match.
+- `options` (RegexOptions): The options to use when matching.
+
+**Returns:**
+- IEnumerable\<string>: All match values of the pattern in the string with the specified options.
