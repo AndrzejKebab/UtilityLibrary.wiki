@@ -363,3 +363,96 @@ bool containsEvenNumber = numbers.Contains(x => x % 2 == 0);
 
 // Result: true
 ```
+
+## Random
+
+### Random<T>(this IList<T> list)
+
+Returns a random item from the list.
+
+```csharp
+// Example usage
+List<int> numbers = new List<int> { 1, 2, 3, 4, 5 };
+var randomItem = numbers.Random();
+Console.WriteLine($"Random item: {randomItem}");
+```
+
+**Parameters:**
+- `list` (IList&lt;T&gt;): The list to get a random item from.
+
+**Returns:**
+- `T`: A random item from the list, or the default value for the type if the list is empty.
+
+### Random<T>(this IList<T> list, Predicate<T> predicate)
+
+Returns a random item from the list that matches a predicate.
+
+```csharp
+// Example usage with a predicate
+List<int> numbers = new List<int> { 1, 2, 3, 4, 5 };
+var randomEvenNumber = numbers.Random(x => x % 2 == 0);
+Console.WriteLine($"Random even number: {randomEvenNumber}");
+```
+
+**Parameters:**
+- `list` (IList&lt;T&gt;): The list to get a random item from.
+- `predicate` (Predicate&lt;T&gt;): A function to test each item for a condition.
+
+**Returns:**
+- `T`: A random item from the list that matches the predicate, or the default value for the type if no items match the predicate.
+
+### Random<T>(this IList<T> list, int count, bool allowRepeat = false)
+
+Returns a specified number of random items from the list.
+
+```csharp
+// Example usage with count and disallowing repeats
+List<int> numbers = new List<int> { 1, 2, 3, 4, 5 };
+var randomNumbers = numbers.Random(3, allowRepeat: false);
+Console.WriteLine($"Random numbers: {string.Join(", ", randomNumbers)}");
+```
+
+**Parameters:**
+- `list` (IList&lt;T&gt;): The list to get random items from.
+- `count` (int): The number of random items to get.
+- `allowRepeat` (bool): Whether to allow the same item to be chosen more than once.
+
+**Returns:**
+- `List&lt;T&gt;`: A list of random items from the list.
+
+### Random<T>(this IList<T> list, Func<T, int> weightGetter)
+
+Returns a random item from the list, with the probability of choosing each item proportional to its weight.
+
+```csharp
+// Example usage with weights
+List<string> fruits = new List<string> { "Apple", "Banana", "Orange" };
+var randomFruit = fruits.Random(fruit => fruit.Length);
+Console.WriteLine($"Random fruit: {randomFruit}");
+```
+
+**Parameters:**
+- `list` (IList&lt;T&gt;): The list to get a random item from.
+- `weightGetter` (Func&lt;T, int&gt;): A function to get the weight of each item.
+
+**Returns:**
+- `T`: A random item from the list, chosen with probability proportional to its weight.
+
+### Random<T>(this IList<T> list, Func<T, float> weightGetter, int count)
+
+Returns a specified number of random items from the list, with the probability of choosing each item proportional to its weight.
+
+```csharp
+// Example usage with weights and count
+List<string> fruits = new List<string> { "Apple", "Banana", "Orange" };
+var randomFruits = fruits.Random(fruit => fruit.Length, count: 2);
+Console.WriteLine($"Random fruits: {string.Join(", ", randomFruits)}");
+```
+
+**Parameters:**
+- `list` (IList&lt;T&gt;): The list to get random items from.
+- `weightGetter` (Func&lt;T, float&gt;): A function to get the weight of each item.
+- `count` (int): The number of random items to get.
+
+**Returns:**
+- `List&lt;T&gt;`: A list of random items from the list, chosen with probability proportional to their weights.
