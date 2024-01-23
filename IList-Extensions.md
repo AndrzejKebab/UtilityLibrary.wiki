@@ -450,9 +450,9 @@ Console.WriteLine($"Random fruits: {string.Join(", ", randomFruits)}");
 ```
 
 **Parameters:**
-- `list` (IList&lt;T&gt;): The list to get random items from.
-- `weightGetter` (Func&lt;T, float&gt;): A function to get the weight of each item.
+- `list` (IList<T>;): The list to get random items from.
+- `weightGetter` (Func<T, float>): A function to get the weight of each item.
 - `count` (int): The number of random items to get.
 
 **Returns:**
-- `List&lt;T&gt;`: A list of random items from the list, chosen with probability proportional to their weights.
+- `List<T>`: A list of random items from the list, chosen with probability proportional to their weights.
