@@ -386,10 +386,6 @@ Console.WriteLine($"Depth of the GameObject: {depth}");
 **Returns:**
 - int: The depth of the GameObject in the hierarchy.
 
-# Unity GameObject Extensions
-
-This utility library, part of the GameObjectExtensions namespace, provides extension methods for Unity's GameObject class, offering additional functionality for common tasks.
-
 ## Layer Operations
 
 ### `ContainLayer`
