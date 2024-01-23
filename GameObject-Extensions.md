@@ -386,6 +386,10 @@ Console.WriteLine($"Depth of the GameObject: {depth}");
 **Returns:**
 - int: The depth of the GameObject in the hierarchy.
 
+# Unity GameObject Extensions
+
+This utility library, part of the GameObjectExtensions namespace, provides extension methods for Unity's GameObject class, offering additional functionality for common tasks.
+
 ## Layer Operations
 
 ### `ContainLayer`
@@ -396,6 +400,7 @@ Checks if the GameObject's layer is included in a specific layer index.
 // Example usage
 GameObject myObject = /* Instantiate or reference a GameObject */;
 bool isInLayer = myObject.ContainLayer(8); // Check against layer index
+Debug.Log($"Is the GameObject in layer 8? {isInLayer}");
 ```
 
 **Parameters:**
@@ -413,6 +418,7 @@ Checks if the GameObject's layer is included in a specific LayerMask.
 // Example usage
 GameObject myObject = /* Instantiate or reference a GameObject */;
 bool isInLayerMask = myObject.ContainLayer(LayerMask.GetMask("SomeLayer")); // Check against LayerMask
+Debug.Log($"Is the GameObject in SomeLayer? {isInLayerMask}");
 ```
 
 **Parameters:**
@@ -430,6 +436,7 @@ Checks if the GameObject's layer is included in all specified LayerMasks.
 // Example usage
 GameObject myObject = /* Instantiate or reference a GameObject */;
 bool isInAllLayers = myObject.ContainLayers(LayerMask.GetMask("Layer1"), LayerMask.GetMask("Layer2"));
+Debug.Log($"Is the GameObject in both Layer1 and Layer2? {isInAllLayers}");
 ```
 
 **Parameters:**
@@ -447,6 +454,7 @@ Checks if the GameObject's layer is included in at least one of the specified La
 // Example usage
 GameObject myObject = /* Instantiate or reference a GameObject */;
 bool isInOneOfLayers = myObject.ContainOneOfLayers(LayerMask.GetMask("Layer1"), LayerMask.GetMask("Layer2"));
+Debug.Log($"Is the GameObject in either Layer1 or Layer2? {isInOneOfLayers}");
 ```
 
 **Parameters:**
@@ -464,6 +472,7 @@ Sets the layer of the GameObject using the provided LayerMask.
 // Example usage
 GameObject myObject = /* Instantiate or reference a GameObject */;
 myObject.SetLayer(LayerMask.GetMask("NewLayer"));
+Debug.Log($"Set the GameObject to NewLayer.");
 ```
 
 **Parameters:**
@@ -478,6 +487,7 @@ Sets the layer of the GameObject and its children using the provided LayerMask.
 // Example usage
 GameObject myObject = /* Instantiate or reference a GameObject */;
 myObject.SetLayerRecursion(LayerMask.GetMask("NewLayer"));
+Debug.Log($"Set the GameObject and its children to NewLayer.");
 ```
 
 **Parameters:**
@@ -494,6 +504,7 @@ Sets the tag of the GameObject.
 // Example usage
 GameObject myObject = /* Instantiate or reference a GameObject */;
 myObject.SetTag("NewTag");
+Debug.Log($"Set the tag of the GameObject to NewTag.");
 ```
 
 **Parameters:**
@@ -508,6 +519,7 @@ Sets the tag of the GameObject and its children.
 // Example usage
 GameObject myObject = /* Instantiate or reference a GameObject */;
 myObject.SetTagRecursion("NewTag");
+Debug.Log($"Set the tag of the GameObject and its children to NewTag.");
 ```
 
 **Parameters:**
@@ -524,6 +536,7 @@ Gets the duration of the ParticleSystem on the GameObject.
 // Example usage
 GameObject myObject = /* Instantiate or reference a GameObject */;
 float particleDuration = myObject.GetParticleDuration();
+Debug.Log($"Particle duration of the GameObject: {particleDuration} seconds");
 ```
 
 **Parameters:**
@@ -545,6 +558,7 @@ Gets the maximum time of TrailRenderer(s) on the GameObject.
 // Example usage
 GameObject myObject = /* Instantiate or reference a GameObject */;
 float trailRendererTime = myObject.GetTrailRendererTime();
+Debug.Log($"Maximum time of TrailRenderer(s): {trailRendererTime} seconds");
 ```
 
 **Parameters:**
@@ -563,6 +577,7 @@ Gets the bounding box of the GameObject.
 // Example usage
 GameObject myObject = /* Instantiate or reference a GameObject */;
 Bounds objectBounds = myObject.GetBounds();
+Debug.Log($"Bounding box of the GameObject: {objectBounds}");
 ```
 
 **Parameters:**
