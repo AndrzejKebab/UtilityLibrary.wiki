@@ -11,6 +11,7 @@ Welcome to the `UtilityLibrary.Core`, a collection of extension methods designed
 ### [Double Extensions](https://github.com/AndrzejKebab/Utility-Library/wiki/Double-Extensions)
 ### [Enum Extensions](https://github.com/AndrzejKebab/Utility-Library/wiki/Enum-Extensions)
 ### [Float Extensions](https://github.com/AndrzejKebab/Utility-Library/wiki/Float-Extensions)
+### [Genertic Extensions](https://github.com/AndrzejKebab/Utility-Library/wiki/Generic-Extensions)
 ### [HashSet Extensions](https://github.com/AndrzejKebab/Utility-Library/wiki/HashSet-Extensions)
 ### [ICollection Extensions](https://github.com/AndrzejKebab/Utility-Library/wiki/ICollection-Extensions)
 ### [IComparable Extensions](https://github.com/AndrzejKebab/Utility-Library/wiki/IComparable-Extensions)
