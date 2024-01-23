@@ -22,6 +22,7 @@ Welcome to the `UtilityLibrary.Core`, a collection of extension methods designed
 ### [Long Extensions](https://github.com/AndrzejKebab/Utility-Library/wiki/Long-Extensions)
 ### [Short Extensions](https://github.com/AndrzejKebab/Utility-Library/wiki/Short-Extensions)
 ### [String Extensions](https://github.com/AndrzejKebab/Utility-Library/wiki/String-Extensions)
+### [TaskAwaiter Extensions](https://github.com/AndrzejKebab/Utility-Library/wiki/TaskAwaiter-Extensions)
 ### [Type Extensions](https://github.com/AndrzejKebab/Utility-Library/wiki/Type-Extensions)
 
 Feel free to explore and utilize these extensions to enhance your C# development experience!
