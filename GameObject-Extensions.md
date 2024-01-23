@@ -385,3 +385,189 @@ Console.WriteLine($"Depth of the GameObject: {depth}");
 
 **Returns:**
 - int: The depth of the GameObject in the hierarchy.
+
+## Layer Operations
+
+### `ContainLayer`
+
+Checks if the GameObject's layer is included in a specific layer index.
+
+```csharp
+// Example usage
+GameObject myObject = /* Instantiate or reference a GameObject */;
+bool isInLayer = myObject.ContainLayer(8); // Check against layer index
+```
+
+**Parameters:**
+- `gameObject` (GameObject): The GameObject to check.
+- `otherLayerIndex` (int): The layer index to check against.
+
+**Returns:**
+- bool: True if the GameObject's layer is included, false otherwise.
+
+### `ContainLayer (LayerMask)`
+
+Checks if the GameObject's layer is included in a specific LayerMask.
+
+```csharp
+// Example usage
+GameObject myObject = /* Instantiate or reference a GameObject */;
+bool isInLayerMask = myObject.ContainLayer(LayerMask.GetMask("SomeLayer")); // Check against LayerMask
+```
+
+**Parameters:**
+- `gameObject` (GameObject): The GameObject to check.
+- `otherLayerMask` (LayerMask): The LayerMask to check against.
+
+**Returns:**
+- bool: True if the GameObject's layer is included, false otherwise.
+
+### `ContainLayers`
+
+Checks if the GameObject's layer is included in all specified LayerMasks.
+
+```csharp
+// Example usage
+GameObject myObject = /* Instantiate or reference a GameObject */;
+bool isInAllLayers = myObject.ContainLayers(LayerMask.GetMask("Layer1"), LayerMask.GetMask("Layer2"));
+```
+
+**Parameters:**
+- `gameObject` (GameObject): The GameObject to check.
+- `otherLayerMasks` (params LayerMask[]): The array of LayerMasks to check against.
+
+**Returns:**
+- bool: True if the GameObject's layer is included in all specified LayerMasks, false otherwise.
+
+### `ContainOneOfLayers`
+
+Checks if the GameObject's layer is included in at least one of the specified LayerMasks.
+
+```csharp
+// Example usage
+GameObject myObject = /* Instantiate or reference a GameObject */;
+bool isInOneOfLayers = myObject.ContainOneOfLayers(LayerMask.GetMask("Layer1"), LayerMask.GetMask("Layer2"));
+```
+
+**Parameters:**
+- `gameObject` (GameObject): The GameObject to check.
+- `otherLayerMasks` (params LayerMask[]): The array of LayerMasks to check against.
+
+**Returns:**
+- bool: True if the GameObject's layer is included in at least one of the specified LayerMasks, false otherwise.
+
+### `SetLayer`
+
+Sets the layer of the GameObject using the provided LayerMask.
+
+```csharp
+// Example usage
+GameObject myObject = /* Instantiate or reference a GameObject */;
+myObject.SetLayer(LayerMask.GetMask("NewLayer"));
+```
+
+**Parameters:**
+- `gameObject` (GameObject): The GameObject to set the layer for.
+- `layerMask` (LayerMask): The LayerMask specifying the new layer.
+
+### `SetLayerRecursion`
+
+Sets the layer of the GameObject and its children using the provided LayerMask.
+
+```csharp
+// Example usage
+GameObject myObject = /* Instantiate or reference a GameObject */;
+myObject.SetLayerRecursion(LayerMask.GetMask("NewLayer"));
+```
+
+**Parameters:**
+- `gameObject` (GameObject): The GameObject to set the layer for.
+- `layerMask` (LayerMask): The LayerMask specifying the new layer.
+
+## Tag Operations
+
+### `SetTag`
+
+Sets the tag of the GameObject.
+
+```csharp
+// Example usage
+GameObject myObject = /* Instantiate or reference a GameObject */;
+myObject.SetTag("NewTag");
+```
+
+**Parameters:**
+- `gameObject` (GameObject): The GameObject to set the tag for.
+- `tag` (string): The new tag.
+
+### `SetTagRecursion`
+
+Sets the tag of the GameObject and its children.
+
+```csharp
+// Example usage
+GameObject myObject = /* Instantiate or reference a GameObject */;
+myObject.SetTagRecursion("NewTag");
+```
+
+**Parameters:**
+- `gameObject` (GameObject): The GameObject to set the tag for.
+- `tag` (string): The new tag.
+
+## Particle System Operations
+
+### `GetParticleDuration`
+
+Gets the duration of the ParticleSystem on the GameObject.
+
+```csharp
+// Example usage
+GameObject myObject = /* Instantiate or reference a GameObject */;
+float particleDuration = myObject.GetParticleDuration();
+```
+
+**Parameters:**
+- `gameObject` (GameObject): The GameObject with the ParticleSystem.
+- `includeChildren` (bool): Include ParticleSystems in children.
+- `includeInactive` (bool): Include inactive ParticleSystems.
+- `allowLoop` (bool): Consider looping duration.
+
+**Returns:**
+- float: The duration of the ParticleSystem(s).
+
+## Trail Renderer Operations
+
+### `GetTrailRendererTime`
+
+Gets the maximum time of TrailRenderer(s) on the GameObject.
+
+```csharp
+// Example usage
+GameObject myObject = /* Instantiate or reference a GameObject */;
+float trailRendererTime = myObject.GetTrailRendererTime();
+```
+
+**Parameters:**
+- `gameObject` (GameObject): The GameObject with TrailRenderer(s).
+
+**Returns:**
+- float: The maximum time of TrailRenderer(s).
+
+## Bounds Operations
+
+### `GetBounds`
+
+Gets the bounding box of the GameObject.
+
+```csharp
+// Example usage
+GameObject myObject = /* Instantiate or reference a GameObject */;
+Bounds objectBounds = myObject.GetBounds();
+```
+
+**Parameters:**
+- `gameObject` (GameObject): The GameObject to get the bounds for.
+- `includeChildren` (bool): Include bounds of children.
+
+**Returns:**
+- Bounds: The bounding box of the GameObject.
