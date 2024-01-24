@@ -456,3 +456,128 @@ Console.WriteLine($"Random fruits: {string.Join(", ", randomFruits)}");
 
 **Returns:**
 - `List<T>`: A list of random items from the list, chosen with probability proportional to their weights.
+
+## Min / Max
+
+### Min
+
+Returns the minimum item in the list based on the `IComparable` interface.
+
+```csharp
+// Example usage
+List<int> myList = /* Instantiate or reference a list of integers */;
+int minValue = myList.Min();
+Debug.Log($"Minimum value in the list: {minValue}");
+```
+
+**Parameters:**
+- `list` (IList\<T>): The list to find the minimum item in.
+
+**Returns:**
+- T: The item with the minimum value in the list.
+
+### Max
+
+Returns the maximum item in the list based on the `IComparable` interface.
+
+```csharp
+// Example usage
+List<int> myList = /* Instantiate or reference a list of integers */;
+int maxValue = myList.Max();
+Debug.Log($"Maximum value in the list: {maxValue}");
+```
+
+**Parameters:**
+- `list` (IList\<T>): The list to find the maximum item in.
+
+**Returns:**
+- T: The item with the maximum value in the list.
+
+### Custom Comparisons
+
+Both `Min` and `Max` methods also support custom comparisons by providing a key selector function.
+
+```csharp
+// Example usage with custom comparison
+List<string> stringList = /* Instantiate or reference a list of strings */;
+string minLengthString = stringList.Min(str => str.Length);
+Debug.Log($"String with minimum length: {minLengthString}");
+```
+
+**Parameters:**
+- `list` (List\<T>): The list to find the minimum or maximum item in.
+- `keyGetter` (Func\<T, IComparable>): A function to extract the comparison key from each element.
+
+**Returns:**
+- T: The item with the minimum or maximum value in the list based on the provided key.
+
+## To List
+
+### ToList
+
+Converts the elements of an `IList` to another type and returns a `List` containing the converted elements.
+
+```csharp
+// Example usage
+List<double> doubleList = /* Instantiate or reference a list of doubles */;
+List<int> intList = doubleList.ToList(d => (int)d);
+Debug.Log($"Converted list of doubles to integers: {string.Join(", ", intList)}");
+```
+
+**Parameters:**
+- `list` (IList\<T>): The list to convert.
+- `selector` (Func\<T, TResult>): A transform function to apply to each element.
+
+**Returns:**
+- List\<TResult>: A List of TResult whose elements are the result of invoking the transform function on each element of the source list.
+
+## To Dictionary
+
+### ToDictionary
+
+Converts the elements of an `IList` to a `Dictionary` using a provided key selector function.
+
+```csharp
+// Example usage
+class Person
+{
+    public string Name { get; set; }
+    public int Age { get; set; }
+}
+
+List<Person> personList = /* Instantiate or reference a list of Person objects */;
+Dictionary<string, Person> nameToPersonDict = personList.ToDictionary(p => p.Name);
+Debug.Log($"Created a dictionary mapping names to Person objects: {nameToPersonDict}");
+```
+
+**Parameters:**
+- `list` (IList\<T>): The list to convert.
+- `getKeyFunc` (Func\<T, TKey>): A function to extract a key from each element.
+
+**Returns:**
+- Dictionary\<TKey, T>: A Dictionary of TKey and T whose elements are the result of invoking the key selector function on each element of the source list.
+
+### ToDictionary (with Key and Value Selectors)
+
+Converts the elements of an `IList` to a `Dictionary` using provided key and value selector functions.
+
+```csharp
+// Example usage
+class Person
+{
+    public string Name { get; set; }
+    public int Age { get; set; }
+}
+
+List<Person> personList = /* Instantiate or reference a list of Person objects */;
+Dictionary<string, int> nameToAgeDict = personList.ToDictionary(p => p.Name, p => p.Age);
+Debug.Log($"Created a dictionary mapping names to ages: {nameToAgeDict}");
+```
+
+**Parameters:**
+- `list` (IList\<T>): The list to convert.
+- `getKeyFunc` (Func\<T, TKey>): A function to extract a key from each element.
+- `getValueFunc` (Func\<T, TValue>): A function to extract a value from each element.
+
+**Returns:**
+- Dictionary\<TKey, TValue>: A Dictionary of TKey and TValue whose elements are the result of invoking the key and value selector functions on each element of the source list.
