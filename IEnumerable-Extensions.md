@@ -297,3 +297,83 @@ List<int> numbersList = numbers.ToList();
 
 // Result: list[1, 2, 3, 4, 5]
 ```
+
+## Min / Max
+
+### Min
+
+Returns the minimum item in the source sequence based on a key selector function.
+
+```csharp
+// Example usage
+Enumerable<int> intSequence = /* Instantiate or reference a sequence of integers */;
+int minValue = intSequence.Min(i => i);
+Debug.Log($"Minimum value in the sequence: {minValue}");
+```
+
+**Parameters:**
+- `source` (IEnumerable\<T>): The sequence to find the minimum item in.
+- `keyGetter` (Func\<T, TValue>): A function to extract the comparison key from each element.
+- `minValue` (out TValue): The minimum value found in the sequence.
+
+**Returns:**
+- T: The item with the minimum value in the source sequence.
+
+### Max
+
+Returns the maximum item in the source sequence based on a key selector function.
+
+```csharp
+// Example usage
+Enumerable<int> intSequence = /* Instantiate or reference a sequence of integers */;
+int maxValue = intSequence.Max(i => i);
+Debug.Log($"Maximum value in the sequence: {maxValue}");
+```
+
+**Parameters:**
+- `source` (IEnumerable\<T>): The sequence to find the maximum item in.
+- `keyGetter` (Func\<T, TValue>): A function to extract the comparison key from each element.
+- `maxValue` (out TValue): The maximum value found in the sequence.
+
+**Returns:**
+- T: The item with the maximum value in the source sequence.
+
+### Custom Comparisons
+
+Both `Min` and `Max` methods also support custom comparisons by providing a key selector function.
+
+```csharp
+// Example usage with custom comparison
+Enumerable<string> stringSequence = /* Instantiate or reference a sequence of strings */;
+string minLengthString = stringSequence.Min(str => str.Length, out int minLength);
+Debug.Log($"String with minimum length ({minLength}): {minLengthString}");
+```
+
+**Parameters:**
+- `source` (IEnumerable\<T>): The sequence to find the minimum or maximum item in.
+- `keyGetter` (Func\<T, TValue>): A function to extract the comparison key from each element.
+- `minValue` (out TValue): The minimum value found in the sequence.
+
+**Returns:**
+- T: The item with the minimum or maximum value in the source sequence based on the provided key.
+
+## Select
+
+### Select
+
+Projects each element of a sequence into a new form.
+
+```csharp
+// Example usage
+Enumerable<double> doubleSequence = /* Instantiate or reference a sequence of doubles */;
+Enumerable<int> intResult = doubleSequence.Select(d => (int)d);
+Debug.Log($"Projected sequence of doubles to integers: {string.Join(", ", intResult)}");
+```
+
+**Parameters:**
+- `source` (IEnumerable\<T>): The sequence to project.
+- `selector` (Func\<T, TResult>): A transform function to apply to each element.
+- `allowNull` (bool): A boolean value to determine whether null values are allowed. Default is true.
+
+**Returns:**
+- IEnumerable\<TResult>: A sequence whose elements are the result of invoking the transform function on each element of the source sequence.
