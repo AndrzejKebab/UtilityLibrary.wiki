@@ -98,4 +98,3 @@ AnimationClip playingClip = myAnimation.GetPlayingClip();
 **Returns:**
 
 - `AnimationClip`: The currently playing clip.
-```
