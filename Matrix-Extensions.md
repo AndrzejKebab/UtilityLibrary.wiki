@@ -21,8 +21,10 @@ Deconstructs a Matrix4x4 instance into its individual elements.
 ```csharp
 Matrix4x4 matrix = // initialize your matrix
 float m00, m01, m02, m03, m10, m11, m12, m13, m20, m21, m22, m23, m30, m31, m32, m33;
-matrix.Deconstruct(out m00, out m01, out m02, out m03, out m10, out m11, out m12, out m13,
-                   out m20, out m21, out m22, out m23, out m30, out m31, out m32, out m33);
+matrix.Deconstruct(out m00, out m01, out m02, out m03,
+                   out m10, out m11, out m12, out m13,
+                   out m20, out m21, out m22, out m23,
+                   out m30, out m31, out m32, out m33);
 ```
 
 **Parameters:** 
