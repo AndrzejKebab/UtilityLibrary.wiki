@@ -2,7 +2,7 @@
 
 ## Momentum Control
 
-### `ClearMomentum`
+#### `ClearMomentum`
 
 Clears the momentum of the Rigidbody2D instance.
 
