@@ -10,9 +10,6 @@ Clears the momentum of the Rigidbody2D instance.
 rigidbody.ClearMomentum();
 ```
 
-**Parameters:** 
-- `{Rigidbody2D} rigidbody`: The Rigidbody2D instance.
-
 ## Position Control
 
 ### Set Position
@@ -25,6 +22,9 @@ Sets the x position of the Rigidbody2D instance.
 rigidbody.SetPositionX(2.0f);
 ```
 
+**Parameters:** 
+- `{float} x`: The x position.
+
 #### `SetPositionY`
 
 Sets the y position of the Rigidbody2D instance.
@@ -34,7 +34,6 @@ rigidbody.SetPositionY(3.0f);
 ```
 
 **Parameters:** 
-- `{float} x`: The x position.
 - `{float} y`: The y position.
 
 ### Get Position
@@ -46,6 +45,9 @@ Gets the x position of the Rigidbody2D instance.
 ```csharp
 float xPos = rigidbody.GetPositionX();
 ```
+
+**Returns:**
+- `{float}`: The x position.
 
 #### `GetPositionY`
 
@@ -59,7 +61,7 @@ float yPos = rigidbody.GetPositionY();
 - `{Rigidbody2D} rigidbody`: The Rigidbody2D instance.
 
 **Returns:**
-- `{float}`: The x or y position.
+- `{float}`: The y position.
 
 ## Velocity Control
 
@@ -73,6 +75,9 @@ Sets the x velocity of the Rigidbody2D instance.
 rigidbody.SetVelocityX(5.0f);
 ```
 
+**Parameters:** 
+- `{float} x`: The x velocity.
+
 #### `SetVelocityY`
 
 Sets the y velocity of the Rigidbody2D instance.
@@ -82,11 +87,7 @@ rigidbody.SetVelocityY(-2.0f);
 ```
 
 **Parameters:** 
-- `{float} x`: The x velocity.
 - `{float} y`: The y velocity.
-
-**Returns:**
-- `void`
 
 ### Get Velocity
 
@@ -97,6 +98,8 @@ Gets the x velocity of the Rigidbody2D instance.
 ```csharp
 float xVel = rigidbody.GetVelocityX();
 ```
+**Returns:**
+- `{float}`: The x velocity.
 
 #### `GetVelocityY`
 
@@ -110,7 +113,7 @@ float yVel = rigidbody.GetVelocityY();
 - `{Rigidbody2D} rigidbody`: The Rigidbody2D instance.
 
 **Returns:**
-- `{float}`: The x or y velocity.
+- `{float}`: The y velocity.
 
 ### Add Velocity
 
@@ -122,6 +125,9 @@ Adds to the x velocity of the Rigidbody2D instance.
 rigidbody.AddVelocityX(2.0f);
 ```
 
+**Parameters:** 
+- `{float} x`: The x velocity to add.
+
 #### `AddVelocityY`
 
 Adds to the y velocity of the Rigidbody2D instance.
@@ -131,5 +137,4 @@ rigidbody.AddVelocityY(-1.0f);
 ```
 
 **Parameters:** 
-- `{float} x`: The x velocity to add.
 - `{float} y`: The y velocity to add.
