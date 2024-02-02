@@ -2,19 +2,21 @@
 
 ## Rendering Mode
 
-### `Opaque`
+### Rendering Mode Enums
+
+#### `Opaque`
 
 Opaque rendering mode.
 
-### `Cutout`
+#### `Cutout`
 
 Cutout rendering mode.
 
-### `Fade`
+#### `Fade`
 
 Fade rendering mode.
 
-### `Transparent`
+#### `Transparent`
 
 Transparent rendering mode.
 
