@@ -255,6 +255,92 @@ Console.WriteLine($"Array with elements in random order: {string.Join(", ", char
 **Returns:**
 - T[]: The array with elements in random order.
 
+## `FlattenIndex`
+
+### `FlattenIndex` for a Two-Dimensional Array
+
+Calculates the flattened index for a two-dimensional array.
+
+```csharp
+Array array = // initialize your two-dimensional array
+int x = // index along the first dimension
+int y = // index along the second dimension
+int flattenedIndex = array.FlattenIndex(x, y);
+```
+
+**Parameters:** 
+
+- `array`: The two-dimensional array.
+- `x`: The index along the first dimension.
+- `y`: The index along the second dimension.
+
+**Returns:**
+
+- `flattenedIndex`: The flattened index.
+
+### `FlattenIndex` for a Three-Dimensional Array
+
+Calculates the flattened index for a three-dimensional array.
+
+```csharp
+Array array = // initialize your three-dimensional array
+int x = // index along the first dimension
+int y = // index along the second dimension
+int z = // index along the third dimension
+int flattenedIndex = array.FlattenIndex(x, y, z);
+```
+
+**Parameters:** 
+
+- `array`: The three-dimensional array.
+- `x`: The index along the first dimension.
+- `y`: The index along the second dimension.
+- `z`: The index along the third dimension.
+
+**Returns:**
+
+- `flattenedIndex`: The flattened index.
+
+## `Flatten / Unflatten`
+
+### `FlattenFrom2D`
+
+Flattens a two-dimensional array to a one-dimensional array.
+
+```csharp
+T[,] input = // initialize your two-dimensional array
+T[] flattened = ArrayExtensions.FlattenFrom2D(input);
+```
+
+**Parameters:** 
+
+- `input`: The two-dimensional array.
+
+**Returns:**
+
+- `flattened`: The flattened one-dimensional array.
+
+### `UnflattenTo2D`
+
+Unflattens a one-dimensional array to a two-dimensional array.
+
+```csharp
+T[] input = // initialize your flattened one-dimensional array
+int width = // width of the two-dimensional array
+int height = // height of the two-dimensional array
+T[,] unflattened = ArrayExtensions.UnflattenTo2D(input, width, height);
+```
+
+**Parameters:** 
+
+- `input`: The flattened one-dimensional array.
+- `width`: Width of the two-dimensional array.
+- `height`: Height of the two-dimensional array.
+
+**Returns:**
+
+- `unflattened`: The unflattened two-dimensional array.
+
 # UtilityLibrary.Core.LinqReplacement
 
 ## First
