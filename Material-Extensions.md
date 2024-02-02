@@ -1,6 +1,6 @@
 # Unity Runtime Utility Library
 
-## RenderingMode Enumeration
+## Rendering Mode
 
 ### `Opaque`
 
