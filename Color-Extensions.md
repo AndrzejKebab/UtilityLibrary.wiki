@@ -1,7 +1,5 @@
 # Unity Runtime Utility Library
 
-## ColorExtensions
-
 ### `Deconstruct`
 
 Deconstructs a Color instance into its red, green, and blue components.
