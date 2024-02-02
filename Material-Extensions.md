@@ -1,6 +1,22 @@
 # Unity Runtime Utility Library
 
-## MaterialExtensions
+## RenderingMode Enumeration
+
+### `Opaque`
+
+Opaque rendering mode.
+
+### `Cutout`
+
+Cutout rendering mode.
+
+### `Fade`
+
+Fade rendering mode.
+
+### `Transparent`
+
+Transparent rendering mode.
 
 ### `GetRenderingMode`
 
@@ -31,25 +47,3 @@ material.SetRenderingMode(renderingMode);
 
 - `material`: The Material instance.
 - `renderingMode`: The rendering mode to set.
-
-**Returns:**
-
-- None
-
-## RenderingMode Enumeration
-
-### `Opaque`
-
-Opaque rendering mode.
-
-### `Cutout`
-
-Cutout rendering mode.
-
-### `Fade`
-
-Fade rendering mode.
-
-### `Transparent`
-
-Transparent rendering mode.
