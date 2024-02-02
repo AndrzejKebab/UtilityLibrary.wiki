@@ -13,9 +13,6 @@ rigidbody.ClearMomentum();
 **Parameters:** 
 - `{Rigidbody2D} rigidbody`: The Rigidbody2D instance.
 
-**Returns:**
-- `void`
-
 ## Position Control
 
 ### Set Position
