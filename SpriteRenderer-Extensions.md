@@ -10,8 +10,7 @@ Sets the alpha component of the color of the SpriteRenderer.
 spriteRenderer.SetColorA(0.5f);
 ```
 
-**Parameters:** 
-- `{SpriteRenderer} spriteRenderer`: The SpriteRenderer instance.
+**Parameters:**
 - `{float} alpha`: The alpha component of the color.
 
 ### `SetColorR`
@@ -23,7 +22,6 @@ spriteRenderer.SetColorR(1.0f);
 ```
 
 **Parameters:** 
-- `{SpriteRenderer} spriteRenderer`: The SpriteRenderer instance.
 - `{float} red`: The red component of the color.
 
 ### `SetColorG`
@@ -35,7 +33,6 @@ spriteRenderer.SetColorG(0.8f);
 ```
 
 **Parameters:** 
-- `{SpriteRenderer} spriteRenderer`: The SpriteRenderer instance.
 - `{float} green`: The green component of the color.
 
 ### `SetColorB`
@@ -47,5 +44,4 @@ spriteRenderer.SetColorB(0.2f);
 ```
 
 **Parameters:** 
-- `{SpriteRenderer} spriteRenderer`: The SpriteRenderer instance.
 - `{float} blue`: The blue component of the color.
