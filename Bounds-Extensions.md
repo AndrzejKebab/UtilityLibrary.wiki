@@ -1,7 +1,5 @@
 # Unity Runtime Utility Library
 
-## BoundsExtensions
-
 ### `Deconstruct`
 
 Deconstructs a Bounds instance into its center and size components.
