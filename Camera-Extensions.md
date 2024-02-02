@@ -7,7 +7,6 @@
 Converts a screen point to a world point, ignoring the depth component.
 
 ```csharp
-// Example of usage
 Vector3 worldPosition = camera.ScreenToWorldPointIgnoreDeep(new Vector3(screenX, screenY, 0f));
 ```
 
@@ -24,7 +23,6 @@ Vector3 worldPosition = camera.ScreenToWorldPointIgnoreDeep(new Vector3(screenX,
 Calculates the size of a meter in pixels for an orthographic camera.
 
 ```csharp
-// Example of usage
 float meterPerPixel = orthographicCamera.MetersPerPixel();
 ```
 
@@ -39,7 +37,6 @@ float meterPerPixel = orthographicCamera.MetersPerPixel();
 Calculates the size of a pixel in meters for an orthographic camera.
 
 ```csharp
-// Example of usage
 float pixelPerMeter = orthographicCamera.PixelsPerMeter();
 ```
 
@@ -56,7 +53,6 @@ float pixelPerMeter = orthographicCamera.PixelsPerMeter();
 Captures the current view of the camera as a Texture2D.
 
 ```csharp
-// Example of usage
 Texture2D capturedTexture = camera.Capture();
 ```
 
@@ -71,7 +67,6 @@ Texture2D capturedTexture = camera.Capture();
 Captures a portion of the current view of the camera as a Texture2D.
 
 ```csharp
-// Example of usage
 Texture2D capturedTexture = camera.Capture(new Rect(0, 0, captureWidth, captureHeight));
 ```
 
@@ -88,7 +83,6 @@ Texture2D capturedTexture = camera.Capture(new Rect(0, 0, captureWidth, captureH
 Converts a size in pixels to a size in world units.
 
 ```csharp
-// Example of usage
 float worldSize = camera.ScreenToWorldSize(pixelSize, clipPlaneDistance);
 ```
 
@@ -104,7 +98,6 @@ float worldSize = camera.ScreenToWorldSize(pixelSize, clipPlaneDistance);
 Converts a size in world units to a size in pixels.
 
 ```csharp
-// Example of usage
 float pixelSize = camera.WorldToScreenSize(worldSize, clipPlaneDistance);
 ```
 
@@ -122,7 +115,6 @@ float pixelSize = camera.WorldToScreenSize(worldSize, clipPlaneDistance);
 Calculates the clip plane for the camera at a given point.
 
 ```csharp
-// Example of usage
 Vector4 clipPlane = camera.GetClipPlane(point, normal);
 ```
 
@@ -140,7 +132,6 @@ Vector4 clipPlane = camera.GetClipPlane(point, normal);
 Gets the parameters of the Z buffer for the camera.
 
 ```csharp
-// Example of usage
 Vector4 zBufferParams = camera.GetZBufferParams();
 ```
 
