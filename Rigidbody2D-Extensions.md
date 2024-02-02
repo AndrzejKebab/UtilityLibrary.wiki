@@ -37,9 +37,6 @@ rigidbody.SetPositionY(3.0f);
 - `{float} x`: The x position.
 - `{float} y`: The y position.
 
-**Returns:**
-- `void`
-
 ### Get Position
 
 #### `GetPositionX`
