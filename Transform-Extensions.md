@@ -908,3 +908,299 @@ Vector2 yz = transform.GetLocalScaleYZ();
 **Returns:**
 
 - `yz`: The Y and Z components as a Vector2.
+
+## Component
+
+### `GetOrAddComponent<T>`
+
+Retrieves or adds a component of a specified type to the transform.
+
+```csharp
+var myComponent = transform.GetOrAddComponent<MyComponentType>();
+```
+**Parameters:** 
+
+- `transform`: The transform to retrieve or add the component to.
+
+**Returns:**
+
+- `myComponent`: The retrieved or added component.
+
+### `GetOrAddComponent`
+
+Retrieves or adds a component of a specified type to the transform.
+
+```csharp
+var myComponent = transform.GetOrAddComponent(typeof(MyComponentType));
+```
+**Parameters:** 
+
+- `transform`: The transform to retrieve or add the component to.
+- `type`: The type of the component.
+
+**Returns:**
+
+- `myComponent`: The retrieved or added component.
+
+### `TryGetComponentInHierarchy<T>`
+
+Tries to get a component of a specified type from the transform or its ancestors.
+
+```csharp
+bool success = someTransform.TryGetComponentInHierarchy(out SomeComponentType myComponent);
+```
+**Parameters:** 
+
+- `context`: The transform to retrieve the component from.
+- `target`: The retrieved component.
+
+**Returns:**
+
+- `success`: True if the component was found, false otherwise.
+
+## Parent
+
+### `FindComponentInParents<T>`
+
+Finds a component of a specified type in the transform or its ancestors.
+
+```csharp
+var myComponent = someTransform.FindComponentInParents<MyComponentType>();
+```
+**Parameters:** 
+
+- `transform`: The transform to retrieve the component from.
+
+**Returns:**
+
+- `myComponent`: The retrieved component, or null if not found.
+
+## Child
+
+### `GetAllChild<T>`
+
+Retrieves all children of the transform that have a component of a specified type.
+
+```csharp
+List<MyComponentType> childrenWithComponent = someTransform.GetAllChild<MyComponentType>();
+```
+**Parameters:** 
+
+- `transform`: The transform to retrieve the children from.
+
+**Returns:**
+
+- `childrenWithComponent`: A list of children with the specified component.
+
+### `FindInAllChildFuzzy`
+
+Finds a child of the transform with a specified name using a fuzzy search.
+
+```csharp
+Transform foundChild = someTransform.FindInAllChildFuzzy("PartialName");
+```
+**Parameters:** 
+
+- `transform`: The transform to retrieve the child from.
+- `name`: The name of the child.
+- `includeInactive`: Whether to include inactive children.
+
+**Returns:**
+
+- `foundChild`: The child with the specified name, or null if not found.
+
+### `FindInAllChild`
+
+Finds a child of the transform with a specified name.
+
+```csharp
+Transform foundChild = someTransform.FindInAllChild("ExactName");
+```
+**Parameters:** 
+
+- `transform`: The transform to retrieve the child from.
+- `name`: The name of the child.
+- `includeInactive`: Whether to include inactive children.
+
+**Returns:**
+
+- `foundChild`: The child with the specified name, or null if not found.
+
+### `ForeachChild`
+
+Performs an action on each child of the transform.
+
+```csharp
+someTransform.ForeachChild(child => Debug.Log(child.name));
+```
+**Parameters:** 
+
+- `transform`: The transform to perform the action on its children.
+- `action`: The action to perform.
+
+**Returns:**
+
+- `transform`: The transform.
+
+### `UpdateChild`
+
+Updates the children of the transform based on a specified count and updater function.
+
+```csharp
+someTransform.UpdateChild(5, (index, child) => child.localScale = new Vector3(index + 1, index + 1, index + 1));
+```
+**Parameters:** 
+
+- `transform`: The transform to update its children.
+- `count`: The number of children to update.
+- `updater`: The function to update the children.
+
+**Returns:**
+
+- `transform`: The transform.
+
+### `DestroyChildren`
+
+Destroys all children of the transform.
+
+```csharp
+someTransform.DestroyChildren();
+```
+**Parameters:** 
+
+- `transform`: The transform to destroy its children.
+
+**Returns:**
+
+- `transform`: The transform.
+
+## ScreenPosition
+
+### `ScreenPosition`
+
+Calculates the screen position of the transform.
+
+```csharp
+Vector2 screenPos = someTransform.ScreenPosition();
+```
+**Parameters:** 
+
+- `transform`: The transform to calculate the screen position for.
+
+**Returns:**
+
+- `screenPos`: A Vector2 representing the screen position of the transform.
+
+### `ScreenPositionRatio`
+
+Calculates the screen position ratio of the transform.
+
+```csharp
+Vector2 screenPosRatio = someTransform.ScreenPositionRatio();
+```
+**Parameters:** 
+
+- `transform`: The transform to calculate the screen position ratio for.
+
+**Returns:**
+
+- `screenPosRatio`: A Vector2 representing the screen position ratio of the transform.
+
+## Copy
+
+### `CopyTransform`
+
+Copies the transform values from a source transform to the current transform.
+
+```csharp
+someTransform.CopyTransform(sourceTransform, true);
+```
+**Parameters:** 
+
+- `transform`: The transform to copy values to.
+- `src`: The source transform to copy values from.
+- `isWordSpace`: If true, copies the world position and rotation. If false, copies the local position and rotation.
+
+**Returns:**
+
+- `transform`: The transform with copied values.
+
+## Path
+
+### `Path`
+
+Retrieves the path of the transform in the hierarchy.
+
+```csharp
+string transformPath = someTransform.Path();
+```
+**Parameters:** 
+
+- `transform`: The transform to retrieve the path for.
+
+**Returns:**
+
+- `transformPath`: A string representing the path of the transform in the hierarchy.
+
+### `PathFull`
+
+Retrieves the full path of the transform in the hierarchy, including the transform's name.
+
+```csharp
+string fullTransformPath = someTransform.PathFull();
+```
+**Parameters:** 
+
+- `transform`: The transform to retrieve the full path for.
+
+**Returns:**
+
+- `fullTransformPath`: A string representing the full path of the transform in the hierarchy.
+
+### `Root`
+
+Retrieves the root transform of the current transform.
+
+```csharp
+Transform rootTransform = someTransform.Root();
+```
+**Parameters:** 
+
+- `go`: The transform to retrieve the root for.
+
+**Returns:**
+
+- `rootTransform`: The root transform of the current transform.
+
+### `Depth`
+
+Calculates the depth of the transform in the hierarchy.
+
+```csharp
+int transformDepth = someTransform.Depth();
+```
+**Parameters:** 
+
+- `transform`: The transform to calculate the depth for.
+
+**Returns:**
+
+- `transformDepth`: An integer representing the depth of the transform in the hierarchy.
+
+## Is InView
+
+### `IsInView`
+
+Determines whether the transform is within the view of the specified camera.
+
+```csharp
+bool isInView = someTransform.IsInView(Camera.main);
+```
+**Parameters:** 
+
+- `transform`: The transform to check.
+- `camera`: The camera to check the view for.
+
+**Returns:**
+
+- `isInView`: True if the transform is in the view of the camera, false otherwise.
