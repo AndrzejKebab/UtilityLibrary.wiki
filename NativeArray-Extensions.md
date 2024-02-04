@@ -122,7 +122,7 @@ int z = 1;
 int value = 8;
 
 array.SetAtFlatIndex(width, height, x, y, z, value);
-// Output: { 1, 8, 3, 4, 5, 6, 7, 8 }
+// Output: { 1, 2, 3, 4, 5, 8, 7, 8 }
 ```
 
 **Parameters:** 
@@ -148,7 +148,7 @@ int z = 1;
 int value = 8;
 
 array.SetAtFlatIndex(size, x, y, z, value);
-// Output: { 1, 8, 3, 4, 5, 6, 7, 8 }
+// Output: { 1, 2, 3, 4, 5, 8, 7, 8 }
 ```
 
 **Parameters:** 
