@@ -10,7 +10,7 @@ Calculates the percentage of a long value relative to another long value.
 long part = // initialize your long value;
 long whole = // initialize your long value;
 
-float percentage = part.PercentageOf(whole);
+double percentage = part.PercentageOf(whole);
 ```
 
 **Parameters:** 
@@ -20,7 +20,7 @@ float percentage = part.PercentageOf(whole);
 
 **Returns:**
 
-- `percentage`: A `float` value representing the percentage of the `part` relative to the `whole`.
+- `percentage`: A `double` value representing the percentage of the `part` relative to the `whole`.
 
 ## Abs
 
