@@ -301,30 +301,7 @@ int flattenedIndex = array.FlattenIndex(x, y, z);
 
 - `flattenedIndex`: The flattened index.
 
-### `GetAtFlatIndex`
-
-Retrieves the element at the specified 2D index in a flattened array.
-
-```csharp
-var array = new int[] { 1, 2, 3, 4 };
-int width = 2;
-int x = 1;
-int y = 0;
-
-var result = array.GetAtFlatIndex(width, x, y);
-// Output: 3
-```
-
-**Parameters:** 
-
-- `array`: The one-dimensional array to retrieve the element from.
-- `width`: The width of the original two-dimensional array.
-- `x`: The x-coordinate in the original two-dimensional array.
-- `y`: The y-coordinate in the original two-dimensional array.
-
-**Returns:**
-
-- `object`: The element at the specified 2D index in the flattened array.
+## Get
 
 ### `GetAtFlatIndex`
 
