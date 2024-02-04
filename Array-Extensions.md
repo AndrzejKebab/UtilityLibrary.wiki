@@ -309,7 +309,7 @@ Flattens a two-dimensional array to a one-dimensional array.
 
 ```csharp
 T[,] input = // initialize your two-dimensional array
-T[] flattened = ArrayExtensions.FlattenFrom2D(input);
+T[] flattened = input.FlattenFrom2D();
 ```
 
 **Parameters:** 
@@ -328,7 +328,7 @@ Unflattens a one-dimensional array to a two-dimensional array.
 T[] input = // initialize your flattened one-dimensional array
 int width = // width of the two-dimensional array
 int height = // height of the two-dimensional array
-T[,] unflattened = ArrayExtensions.UnflattenTo2D(input, width, height);
+T[,] unflattened = input.UnflattenTo2D( width, height);
 ```
 
 **Parameters:** 
