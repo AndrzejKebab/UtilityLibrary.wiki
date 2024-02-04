@@ -2,6 +2,26 @@
 
 This utility library provides extension methods for double precision floating-point numbers to perform various operations.
 
+## `PercentageOf`
+
+Calculates the percentage of a double value relative to another double value.
+
+```csharp
+double part = // initialize your double value;
+double whole = // initialize your double value;
+
+double percentage = part.PercentageOf(whole);
+```
+
+**Parameters:** 
+
+- `part`: The double value for which the percentage is calculated.
+- `whole`: The double value representing the whole or total.
+
+**Returns:**
+
+- `percentage`: A `double ` value representing the percentage of the `part` relative to the `whole`.
+
 ## Abs
 
 ### `Abs`
