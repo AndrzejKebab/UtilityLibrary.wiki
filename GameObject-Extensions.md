@@ -2,6 +2,96 @@
 
 This utility library, part of the GameObjectExtensions namespace, provides extension methods for Unity's GameObject class, offering additional functionality for common tasks.
 
+## `OrNull`
+
+Returns the object itself if it exists, null otherwise. This method helps differentiate between a null reference and a destroyed Unity object. Unity's "== null" check can incorrectly return true for destroyed objects, leading to misleading behaviour. The OrNull method use Unity's "null check", and if the object has been marked for destruction, it ensures an actual null reference is returned, aiding in correctly chaining operations and preventing NullReferenceExceptions.
+
+```csharp
+Object myObject = //someObject;
+Object result = myObject.OrNull();
+```
+
+**Type Parameters:**
+- `T`: The type of the object.
+
+**Parameters:**
+- `obj`: The object being checked.
+
+**Returns:**
+- `T`: The object itself if it exists and not destroyed, null otherwise.
+
+## Children
+
+### `Children`
+
+Retrieves all the children of a given Transform.
+
+```csharp
+IEnumerable<GameObject> children = gameObject.Children();
+```
+
+**Parameters:**
+- `parent`: The Transform to retrieve children from.
+
+**Returns:**
+- `IEnumerable<GameObject>`: An IEnumerable of all the child GameObjects of the parent.
+
+### `ForEveryChild`
+
+Executes a specified action for each child of a given transform.
+
+```csharp
+gameObject.ForEveryChild(child => Debug.Log(child.name));
+```
+
+**Parameters:**
+- `parent`: The parent transform.
+- `action`: The action to be performed on each child.
+
+### `DestroyChildren`
+
+Immediately destroys all child game objects of the given transform.
+
+```csharp
+gameObject.DestroyChildren();
+```
+
+**Parameters:**
+- `parent`: The Transform whose child game objects are to be immediately destroyed.
+
+### `DestroyChildrenImmediate`
+
+Immediately destroys all child game objects of the given transform.
+
+```csharp
+gameObject.DestroyChildrenImmediate();
+```
+
+**Parameters:**
+- `parent`: The Transform whose child game objects are to be immediately destroyed.
+
+### `EnableChildren`
+
+Enables all child game objects of the given transform.
+
+```csharp
+gameObject.EnableChildren();
+```
+
+**Parameters:**
+- `parent`: The Transform whose child game objects are to be enabled.
+
+### `DisableChildren`
+
+Disables all child game objects of the given transform.
+
+```csharp
+gameObject.DisableChildren();
+```
+
+**Parameters:**
+- `parent`: The Transform whose child game objects are to be disabled.
+
 ## IsPrefab
 
 Checks if the GameObject is a prefab.
