@@ -57,9 +57,7 @@ Welcome to the `UtilityLibrary`, a collection of extension methods designed to e
 ### [SpriteRenderer Extensions](https://github.com/AndrzejKebab/Utility-Library/wiki/SpriteRenderer-Extensions)
 ### [String Extensions](https://github.com/AndrzejKebab/Utility-Library/wiki/String-Extensions)
 ### [Task Extensions](https://github.com/AndrzejKebab/Utility-Library/wiki/Task-Extensions)
-### [TaskAwaiter Extensions](https://github.com/AndrzejKebab/Utility-Library/wiki
-
-/TaskAwaiter-Extensions)
+### [TaskAwaiter Extensions](https://github.com/AndrzejKebab/Utility-Library/wiki/TaskAwaiter-Extensions)
 ### [Texture2D Extensions](https://github.com/AndrzejKebab/Utility-Library/wiki/Texture2D-Extensions)
 ### [Transform Extensions](https://github.com/AndrzejKebab/Utility-Library/wiki/Transform-Extensions)
 ### [Type Extensions](https://github.com/AndrzejKebab/Utility-Library/wiki/Type-Extensions)
