@@ -82,3 +82,71 @@ void HandleValueChange(int newValue)
 ```
 
 This class provides a flexible and generic way to implement the observer pattern in Unity applications, allowing for reactive responses to changing values.
+
+# Singleton\<T\> Class
+
+## Unity.Runtime.Patterns
+
+The `Singleton<T>` class is a generic singleton pattern implementation for Unity, ensuring that only one instance of a component of type `T` exists in the scene. This class provides flexibility in obtaining or creating the singleton instance.
+
+### Properties
+
+#### `AutoUnparentOnAwake`
+
+- Type: `bool`
+- Default: `true`
+- Get/Set: Controls whether the singleton instance is automatically unparented on awake.
+
+#### `HasInstance`
+
+- Type: `bool`
+- Get: Indicates whether an instance of the singleton exists.
+
+#### `TryGetInstance`
+
+- Type: `T`
+- Get: Attempts to get the existing singleton instance, or returns `null` if none exists.
+
+#### `Instance`
+
+- Type: `T`
+- Get: Gets or creates the singleton instance of type `T`.
+
+### Methods
+
+#### `Awake()`
+
+- Description: Unity's Awake method. Make sure to call `base.Awake()` in override if needed.
+
+#### `InitializeSingleton()`
+
+- Description: Initializes the singleton instance, ensuring that only one instance exists in the scene. Also handles auto-unparenting and marking the GameObject as `DontDestroyOnLoad`.
+
+### Unity-specific Implementation
+
+The class includes Unity-specific features:
+
+- Inheriting from `MonoBehaviour`.
+- Use of Unity's `DontDestroyOnLoad` to persist the GameObject across scenes.
+
+### Usage Example
+
+```csharp
+public class MySingleton : Singleton<MySingleton>
+{
+    // Additional properties or methods specific to the singleton instance can be added here
+
+    // Example usage
+    void Start()
+    {
+        MySingleton.Instance.DoSomething();
+    }
+
+    void DoSomething()
+    {
+        // Implementation details
+    }
+}
+```
+
+This class provides a generic and flexible way to implement the singleton pattern in Unity, ensuring that only one instance of the specified component type exists in the scene. The class also provides options for auto-unparenting and persistence across scene changes.
