@@ -2,7 +2,7 @@
 
 This utility library, part of the ParticleSystemExtensions namespace, provides extension methods for Unity's `ParticleSystem` class, offering additional functionality for obtaining information about the particle system.
 
-## GetDuration
+## `GetDuration`
 
 Gets the duration of the particle system. If `allowLoop` is set to false and the particle system is looping, it returns -1.
 
@@ -20,7 +20,7 @@ Debug.Log($"Duration of the ParticleSystem: {duration} seconds");
 **Returns:**
 - float: The duration of the particle system. If `allowLoop` is false and the particle system is looping, returns -1.
 
-## GetMaxValue
+## `GetMaxValue`
 
 Gets the maximum value of the MinMaxCurve.
 
@@ -37,7 +37,7 @@ Debug.Log($"Maximum value of the MinMaxCurve: {maxValue}");
 **Returns:**
 - float: The maximum value of the MinMaxCurve.
 
-## GetMinValue
+## `GetMinValue`
 
 Gets the minimum value of the MinMaxCurve.
 
