@@ -2,6 +2,26 @@
 
 This utility library provides extension methods for float values to perform various operations.
 
+## `PercentageOf`
+
+Calculates the percentage of a float value relative to another float value.
+
+```csharp
+float part = // initialize your float value;
+float whole = // initialize your float value;
+
+float percentage = part.PercentageOf(whole);
+```
+
+**Parameters:** 
+
+- `part`: The float value for which the percentage is calculated.
+- `whole`: The float tvalue representing the whole or total.
+
+**Returns:**
+
+- `percentage`: A `float` value representing the percentage of the `part` relative to the `whole`.
+
 ## Abs
 
 ### `Abs`
