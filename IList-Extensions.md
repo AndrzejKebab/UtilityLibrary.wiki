@@ -1,5 +1,22 @@
 # UtilityLibrary.Core
 
+## `LastIndex`
+
+Returns the last index of the list.
+
+```csharp
+List<T> list = // initialize your List<T>
+int lastIndex = IListExtensions.LastIndex(list);
+```
+
+**Parameters:** 
+
+- `list`: The list for which the last index is retrieved.
+
+**Returns:**
+
+- `lastIndex`: The last index of the list.
+
 ## IsNullOrEmpty
 
 Checks if the `IList` is null or empty.
@@ -49,6 +66,23 @@ list.Swap(1, 3);
 
 // Result: list = [1, 4, 3, 2, 5]
 ```
+
+## `AddAt`
+
+Adds an element to the specified index of the list. If the index is out of bounds, the element is added to the end of the list.
+
+```csharp
+IList<T> list = // initialize your IList<T>
+int index = // specify the index
+T element = // specify the element
+list.AddAt(index, element);
+```
+
+**Parameters:** 
+
+- `list`: The list to which the element is added.
+- `index`: The index at which the element should be added.
+- `element`: The element to add to the list.
 
 ## AddUnique
 
@@ -129,6 +163,42 @@ int value = list.GetAndRemove(2);
 
 // Result: value = 2, list = [1, 3]
 ```
+
+## `GetAtWrapped`
+
+Retrieves the element at the specified index in a list, with wrapping for out-of-bounds indices.
+
+```csharp
+List<T> list = // initialize your List<T>
+int index = // specify the index
+T result = IListExtensions.GetAtWrapped(list, index);
+```
+
+**Parameters:** 
+
+- `list`: The list from which to retrieve the element.
+- `index`: The index at which to retrieve the element. Negative indices wrap around from the end of the list.
+
+**Returns:**
+
+- `result`: The element at the specified index with wrapping for out-of-bounds indices.
+
+## `GetRandomItem`
+
+Retrieves a random element from a list.
+
+```csharp
+IList<T> list = // initialize your IList<T>
+T randomItem = IListExtensions.GetRandomItem(list);
+```
+
+**Parameters:** 
+
+- `list`: The list from which to retrieve a random element.
+
+**Returns:**
+
+- `randomItem`: A random element from the list.
 
 ## Before
 
@@ -216,6 +286,36 @@ list.MoveDown(3, 2);
 // Result: list = [1, 4, 2, 3, 5]
 ```
 
+### `RemoveLast`
+
+Removes the last element from the list if the list is not empty.
+
+```csharp
+IList<T> list = // initialize your IList<T>
+list.RemoveLast();
+```
+
+**Parameters:** 
+
+- `list`: The list from which to remove the last element.
+
+## `RemoveRandomItem`
+
+Removes a random element from a list and returns it.
+
+```csharp
+IList<T> list = // initialize your IList<T>
+T removedItem = list.RemoveRandomItem();
+```
+
+**Parameters:** 
+
+- `list`: The list from which to remove a random element.
+
+**Returns:**
+
+- `removedItem`: The removed random element.
+
 ## RemoveStartRepeat
 
 Removes repeated items from the start of the list.
@@ -263,6 +363,36 @@ list.Distinct();
 
 // Result: list = [1, 2, 3, 4, 5]
 ```
+
+## `Clone`
+
+Creates a new list that is a copy of the original list.
+
+```csharp
+IList<T> originalList = // initialize your IList<T>
+List<T> clonedList = originalList.Clone();
+```
+
+**Parameters:** 
+
+- `originalList`: The original list to be copied.
+
+**Returns:**
+
+- `clonedList`: A new list that is a copy of the original list.
+
+## `Shuffle`
+
+Shuffles the elements of a list using the Fisher-Yates algorithm.
+
+```csharp
+IList<T> list = // initialize your IList<T>
+list.Shuffle();
+```
+
+**Parameters:** 
+
+- `list`: The list to be shuffled.
 
 # UtilityLibrary.Core.LinqReplacement
 
