@@ -53,3 +53,54 @@ Debug.Log($"Minimum value of the MinMaxCurve: {minValue}");
 
 **Returns:**
 - float: The minimum value of the MinMaxCurve.
+
+## `SetActiveEmission`
+
+Enables or disables the emission of particles in a ParticleSystem.
+
+```csharp
+ParticleSystem myParticleSystem = GetComponent<ParticleSystem>();
+myParticleSystem.SetActiveEmission(true);
+```
+
+**Parameters:**
+- `particleSystem`: The ParticleSystem instance to enable or disable emission.
+- `enabled`: `true` to enable emission, `false` to disable.
+
+This method is an extension for the Unity `ParticleSystem` class in the `Unity.Runtime` namespace. It allows you to easily enable or disable the emission of particles in a given `ParticleSystem`.
+
+Example:
+```csharp
+ParticleSystem myParticleSystem = GetComponent<ParticleSystem>();
+myParticleSystem.SetActiveEmission(true);
+```
+
+## Emission Rate
+
+### `GetEmissionRate`
+
+Gets the constant maximum emission rate of particles in a ParticleSystem.
+
+```csharp
+ParticleSystem myParticleSystem = GetComponent<ParticleSystem>();
+float currentEmissionRate = myParticleSystem.GetEmissionRate();
+```
+
+**Parameters:**
+- `particleSystem`: The ParticleSystem instance to get the emission rate from.
+
+**Returns:**
+- `float`: The constant maximum emission rate of particles.
+
+### `SetEmissionRate`
+
+Sets the constant maximum emission rate of particles in a ParticleSystem.
+
+```csharp
+ParticleSystem myParticleSystem = GetComponent<ParticleSystem>();
+myParticleSystem.SetEmissionRate(20.0f);
+```
+
+**Parameters:**
+- `particleSystem`: The ParticleSystem instance to set the emission rate.
+- `emissionRate`: The new constant maximum emission rate of particles.
