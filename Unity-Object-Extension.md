@@ -1,20 +1,57 @@
-# UtilityLibrary.Unity.Runtime
+# Unity.Runtime
 
-## `SafeDestroy`
+## Find
 
-A utility method for safely destroying Unity objects, considering both play mode and edit mode.
+### `FindObjects(Type type)`
+
+Finds all objects of a specified type in the scene.
 
 ```csharp
-Object obj = // Obtain a Unity Object;
-obj.SafeDestroy();
+Object[] foundObjects = UnityObjectExtension.FindObjects(typeof(MyType));
 ```
 
-**Parameters:** 
+**Parameters:**
+- `type`: The specified type of objects to find.
 
+**Returns:**
+- `Object[]`: An array of objects of the specified type.
+
+### `FindObjects<T>()`
+
+Finds all objects of a specified type in the scene.
+
+```csharp
+MyType[] foundObjects = UnityObjectExtension.FindObjects<MyType>();
+```
+
+**Type Parameters:**
+- `T`: The specified type of objects to find.
+
+**Returns:**
+- `T[]`: An array of objects of the specified type.
+
+## Destroy
+
+### `Destroy(this Object obj)`
+
+Destroys the given Unity Object. This method provides a way to destroy an Object immediately if the application is not playing (in the Unity Editor), or normally if the application is playing.
+
+```csharp
+Object myObject = GetObject();
+myObject.Destroy();
+```
+
+**Parameters:**
 - `obj`: The Unity Object to destroy.
 
-This method checks whether the application is playing or in edit mode. If in edit mode (Unity Editor), it uses `Object.DestroyImmediate` to immediately destroy the object, bypassing the normal destruction process. In play mode, it uses `Object.Destroy` for the regular destruction.
+### `DestroyImmediate(this Object obj)`
 
-This is useful for handling object destruction consistently across both play and edit modes, especially when dealing with objects that should be destroyed immediately in edit mode to avoid potential issues.
+Destroys the object immediately using `Object.DestroyImmediate`.
 
-**Note:** This method assumes that the `UNITY_EDITOR` compilation flag is defined when the code is being executed in the Unity Editor. If not defined, it will always use `Object.Destroy` regardless of the application state.
+```csharp
+Object myObject = GetObject();
+myObject.DestroyImmediate();
+```
+
+**Parameters:**
+- `obj`: The object to destroy immediately.
