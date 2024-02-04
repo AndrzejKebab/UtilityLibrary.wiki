@@ -92,7 +92,7 @@ gameObject.DisableChildren();
 **Parameters:**
 - `parent`: The Transform whose child game objects are to be disabled.
 
-## IsPrefab
+## `IsPrefab`
 
 Checks if the GameObject is a prefab.
 
@@ -109,7 +109,7 @@ Console.WriteLine($"Is the GameObject a prefab? {isPrefab}");
 **Returns:**
 - bool: True if the GameObject is a prefab, false otherwise.
 
-## HasComponent
+## `HasComponent`
 
 Checks if the GameObject has a specified component type.
 
@@ -129,7 +129,7 @@ Console.WriteLine($"Does the GameObject have a Rigidbody component? {hasRigidbod
 **Returns:**
 - bool: True if the GameObject has the specified component type, false otherwise.
 
-## HasRigidbody
+## `HasRigidbody`
 
 Checks if the GameObject has a Rigidbody component.
 
@@ -146,7 +146,7 @@ Console.WriteLine($"Does the GameObject have a Rigidbody component? {hasRigidbod
 **Returns:**
 - bool: True if the GameObject has a Rigidbody component, false otherwise.
 
-## HasAnimation
+## `HasAnimation`
 
 Checks if the GameObject has an Animation component.
 
@@ -163,7 +163,7 @@ Console.WriteLine($"Does the GameObject have an Animation component? {hasAnimati
 **Returns:**
 - bool: True if the GameObject has an Animation component, false otherwise.
 
-## HasAnimator
+## `HasAnimator`
 
 Checks if the GameObject has an Animator component.
 
@@ -180,7 +180,7 @@ Console.WriteLine($"Does the GameObject have an Animator component? {hasAnimator
 **Returns:**
 - bool: True if the GameObject has an Animator component, false otherwise.
 
-## TryGetComponent
+## `TryGetComponent`
 
 Attempts to get a component of type T from the GameObject.
 
@@ -202,7 +202,7 @@ Console.WriteLine($"Did the attempt to get the Rigidbody component succeed? {suc
 **Returns:**
 - bool: True if the component is found, false otherwise.
 
-## TryGetComponentInParent
+## `TryGetComponentInParent`
 
 Attempts to get a component of type T from the GameObject or its ancestors.
 
@@ -224,7 +224,7 @@ Console.WriteLine($"Did the attempt to get the Rigidbody component in parent suc
 **Returns:**
 - bool: True if the component is found, false otherwise.
 
-## TryGetComponentInChildren
+## `TryGetComponentInChildren`
 
 Attempts to get a component of type T from the GameObject or its descendants.
 
@@ -246,7 +246,7 @@ Console.WriteLine($"Did the attempt to get the Rigidbody component in children s
 **Returns:**
 - bool: True if the component is found, false otherwise.
 
-## GetOrAddComponent
+## `GetOrAddComponent`
 
 Gets or adds a component of type T to the GameObject.
 
@@ -266,7 +266,7 @@ Console.WriteLine($"Got or added the component: {component}");
 **Returns:**
 - T: The resulting component.
 
-## GetOrAddComponent(Type type)
+## `GetOrAddComponent(Type type)`
 
 Gets or adds a component of the specified type to the GameObject.
 
@@ -285,7 +285,7 @@ Console.WriteLine($"Got or added the component: {component}");
 **Returns:**
 - Component: The resulting component.
 
-## DestroyComponent
+## `DestroyComponent`
 
 Destroys a component of type T on the GameObject.
 
@@ -305,7 +305,7 @@ Console.WriteLine($"Did the attempt to destroy the component succeed? {success}"
 **Returns:**
 - bool: True if the component was destroyed, false otherwise.
 
-## DestroyComponent(Type type)
+## `DestroyComponent(Type type)`
 
 Destroys a component of the specified type on the GameObject.
 
@@ -324,7 +324,7 @@ Console.WriteLine($"Did the attempt to destroy the component succeed? {success}"
 **Returns:**
 - bool: True if the component was destroyed, false otherwise.
 
-## SearchComponent
+## `SearchComponent`
 
 Searches for a component of type T with the specified name in the GameObject's descendants.
 
@@ -348,7 +348,7 @@ Console.WriteLine($"Found the component: {component}");
 **Returns:**
 - T: The first matching component, or null if not found.
 
-## FindComponentInParents
+## `FindComponentInParents`
 
 Finds a component of type T in the GameObject's ancestors.
 
@@ -368,7 +368,7 @@ Console.WriteLine($"Found the component in parents: {component}");
 **Returns:**
 - T: The first matching component, or null if not found.
 
-## FindComponentInParents(Type type)
+## `FindComponentInParents(Type type)`
 
 Finds a component of the specified type in the GameObject's ancestors.
 
@@ -387,7 +387,7 @@ Console.WriteLine($"Found the component in parents: {component}");
 **Returns:**
 - Component: The first matching component, or null if not found.
 
-## CreateChild
+## `CreateChild`
 
 Creates child GameObjects based on the provided path name.
 
@@ -408,7 +408,7 @@ Console.WriteLine($"Created {createdChildren.Length} child GameObjects.");
 **Returns:**
 - GameObject[]: An array of created child GameObjects.
 
-## Path
+## `Path`
 
 Gets the path of the GameObject in the scene hierarchy.
 
@@ -425,7 +425,7 @@ Console.WriteLine($"Path of the GameObject: {path}");
 **Returns:**
 - string: The path of the GameObject in the scene hierarchy.
 
-## PathFull
+## `PathFull`
 
 Gets the full path of the GameObject in the scene hierarchy, including the GameObject's name.
 
@@ -442,7 +442,7 @@ Console.WriteLine($"Full path of the GameObject: {fullPath}");
 **Returns:**
 - string: The full path of the GameObject in the scene hierarchy.
 
-## Root
+## `Root`
 
 Gets the root GameObject in the hierarchy of the provided GameObject.
 
@@ -459,7 +459,7 @@ Console.WriteLine($"Root GameObject: {root}");
 **Returns:**
 - GameObject: The root GameObject in the hierarchy.
 
-## Depth
+## `Depth`
 
 Gets the depth of the GameObject in the hierarchy.
 
