@@ -2,6 +2,26 @@
 
 This utility library provides extension methods for long values to perform various operations.
 
+## `PercentageOf`
+
+Calculates the percentage of a long value relative to another long value.
+
+```csharp
+long part = // initialize your long value;
+long whole = // initialize your long value;
+
+float percentage = part.PercentageOf(whole);
+```
+
+**Parameters:** 
+
+- `part`: The long value for which the percentage is calculated.
+- `whole`: The long value representing the whole or total.
+
+**Returns:**
+
+- `percentage`: A `float` value representing the percentage of the `part` relative to the `whole`.
+
 ## Abs
 
 ### `Abs`
