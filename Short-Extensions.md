@@ -2,6 +2,26 @@
 
 This utility library provides extension methods for short values to perform various operations.
 
+## `PercentageOf`
+
+Calculates the percentage of a short value relative to another short value.
+
+```csharp
+short part = // initialize your short value;
+short whole = // initialize your short value;
+
+float percentage = part.PercentageOf(whole);
+```
+
+**Parameters:** 
+
+- `part`: The short value for which the percentage is calculated.
+- `whole`: The short value representing the whole or total.
+
+**Returns:**
+
+- `percentage`: A `float` value representing the percentage of the `part` relative to the `whole`.
+
 ## Abs
 
 ### `Abs`
