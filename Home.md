@@ -1,4 +1,4 @@
-Welcome to the `UtilityLibrary.Core`, a collection of extension methods designed to enhance and simplify working with various types in C#.
+Welcome to the `UtilityLibrary`, a collection of extension methods designed to enhance and simplify working with various types in C# and Unity.
 
 # Overview
 
