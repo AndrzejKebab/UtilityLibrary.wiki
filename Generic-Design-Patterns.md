@@ -148,3 +148,64 @@ public class MySingleton : Singleton<MySingleton>
 ```
 
 This class provides a generic and flexible way to implement the singleton pattern in Unity, ensuring that only one instance of the specified component type exists in the scene. The class also provides options for auto-unparenting and persistence across scene changes.
+
+## RegulatorSingleton\<T\> Class
+
+The `RegulatorSingleton<T>` class is a generic singleton pattern implementation for Unity, specifically designed to regulate and destroy any older instances of components of type `T`. This ensures that only the most recently created instance persists.
+
+### Properties
+
+#### `HasInstance`
+
+- Type: `bool`
+- Get: Indicates whether an instance of the singleton exists.
+
+#### `InitializationTime`
+
+- Type: `float`
+- Get: The time of initialization of the current instance.
+
+#### `Instance`
+
+- Type: `T`
+- Get: Gets or creates the singleton instance of type `T`.
+
+### Methods
+
+#### `Awake()`
+
+- Description: Unity's Awake method. Make sure to call `base.Awake()` in override if needed.
+
+#### `InitializeSingleton()`
+
+- Description: Initializes the singleton instance, ensuring only the most recently created instance persists. Destroys any older instances of the same type.
+
+### Unity-specific Implementation
+
+The class includes Unity-specific features:
+
+- Inheriting from `MonoBehaviour`.
+- Use of Unity's `DontDestroyOnLoad` to persist the GameObject across scenes.
+- HideFlags to hide and not save the GameObject in the hierarchy.
+
+### Usage Example
+
+```csharp
+public class MyRegulatedSingleton : RegulatorSingleton<MyRegulatedSingleton>
+{
+    // Additional properties or methods specific to the singleton instance can be added here
+
+    // Example usage
+    void Start()
+    {
+        MyRegulatedSingleton.Instance.DoSomething();
+    }
+
+    void DoSomething()
+    {
+        // Implementation details
+    }
+}
+```
+
+This class provides a generic and regulated way to implement the singleton pattern in Unity. It ensures that only the most recently created instance of the specified component type persists and destroys any older instances on awake. The class also provides options for hiding and not saving the GameObject in the hierarchy.
