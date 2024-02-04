@@ -1,6 +1,26 @@
 # UtilityLibrary.Core
 This utility library provides extension methods for integer values to perform various operations.
 
+## `PercentageOf`
+
+Calculates the percentage of a int value relative to another int value.
+
+```csharp
+int part = // initialize your int value;
+int whole = // initialize your int value;
+
+float percentage = part.PercentageOf(whole);
+```
+
+**Parameters:** 
+
+- `part`: The int value for which the percentage is calculated.
+- `whole`: The int value representing the whole or total.
+
+**Returns:**
+
+- `percentage`: A `float` value representing the percentage of the `part` relative to the `whole`.
+
 ## Clamp
 
 ### `ClampMin0`
