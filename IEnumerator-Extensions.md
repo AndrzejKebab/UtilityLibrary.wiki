@@ -5,8 +5,7 @@
 Converts an `IEnumerator<T>` to an `IEnumerable<T>`.
 
 ```csharp
-IEnumerator<T> source = // initialize your IEnumerator<T>
-IEnumerable<T> enumerable = IEnumeratorExtensions.ToEnumerable(source);
+IEnumerator<T> source = // initialize your IEnumerator<T>IEnumerable<T> enumerable = source .ToEnumerable();
 ```
 
 **Parameters:** 
