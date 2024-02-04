@@ -26,7 +26,7 @@ The `SharedArray<T, TNative>` and `SharedArray<T>` classes provide a flexible ar
 ### Operators
 
 - **Implicit conversion to NativeArray\<TNative\>:** Allows implicit conversion to a NativeArray of the specified Native type.
-- **Implicit conversion to T[]: **Allows implicit conversion to a managed array.
+- **Implicit conversion to T[]: ** Allows implicit conversion to a managed array.
 
 ### IDisposable Implementation
 
