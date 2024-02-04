@@ -2,6 +2,26 @@
 
 This utility library provides extension methods for decimal numbers to perform various operations.
 
+## `PercentageOf`
+
+Calculates the percentage of a decimal value relative to another decimal value.
+
+```csharp
+decimal part = // initialize your decimal value;
+decimal whole = // initialize your decimal value;
+
+float percentage = part.PercentageOf(whole);
+```
+
+**Parameters:** 
+
+- `part`: The decimal value for which the percentage is calculated.
+- `whole`: The decimal value representing the whole or total.
+
+**Returns:**
+
+- `percentage`: A `decimal` value representing the percentage of the `part` relative to the `whole`.
+
 ## Abs
 
 ### `Abs`
