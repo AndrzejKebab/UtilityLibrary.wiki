@@ -255,7 +255,7 @@ Console.WriteLine($"Array with elements in random order: {string.Join(", ", char
 **Returns:**
 - T[]: The array with elements in random order.
 
-## `FlattenIndex`
+## FlattenIndex
 
 ### `FlattenIndex` for a Two-Dimensional Array
 
