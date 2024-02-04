@@ -1,14 +1,10 @@
-# MathfExtensions Utility Class
+# UtilityLibrary.Unity.Runtime
 
 The `MathfExtensions` class in the `UtilityLibrary.Unity.Runtime` namespace provides extension methods for finding the minimum and maximum values for various numeric types. The class includes methods for `byte`, `short`, `long`, `half` (if `ENABLED_UNITY_MATHEMATICS` is defined), `decimal`, and `double`. These methods allow finding the minimum and maximum values among multiple values or between two values.
 
-## Unity.Runtime Namespace
+## Methods
 
-### MathfExtensions Class
-
-#### Methods
-
-##### Min
+### Min
 
 - **Min(byte a, byte b):** Returns the smaller of two `byte` values.
 - **Min(params byte[] values):** Returns the smallest value among an array of `byte` values.
@@ -23,7 +19,7 @@ The `MathfExtensions` class in the `UtilityLibrary.Unity.Runtime` namespace prov
 - **Min(double a, double b):** Returns the smaller of two `double` values.
 - **Min(params double[] values):** Returns the smallest value among an array of `double` values.
 
-##### Max
+### Max
 
 - **Max(byte a, byte b):** Returns the larger of two `byte` values.
 - **Max(params byte[] values):** Returns the largest value among an array of `byte` values.
