@@ -1,21 +1,19 @@
-# SharedArray\<T, TNative\> Class
+# UtilityLibary.Unity.Runtime
 
 The `SharedArray<T, TNative>` and `SharedArray<T>` classes provide a flexible array implementation that can be used as both a `NativeArray` and a managed array. This allows seamless integration of managed arrays and NativeArrays, enabling easy interoperability in Unity.
 
-## Unity.Runtime Namespace
+## SharedArray\<T, TNative\>
 
-### SharedArray\<T, TNative\>
-
-#### Properties
+### Properties
 
 - **Length:** Gets the length of the shared array.
 
-#### Constructors
+### Constructors
 
 - **SharedArray(T[] managed):** Initializes the SharedArray with a managed array.
 - **SharedArray(int size):** Initializes the SharedArray with a specified size.
 
-#### Methods
+### Methods
 
 - **Initialize(T[] managed):** Initializes the SharedArray with a managed array.
 - **Initialize():** Initializes the SharedArray.
@@ -25,39 +23,39 @@ The `SharedArray<T, TNative>` and `SharedArray<T>` classes provide a flexible ar
 - **Clear():** Clears all elements in the array.
 - **GetEnumerator():** Gets an enumerator for the array.
 
-#### Operators
+### Operators
 
 - **Implicit conversion to NativeArray\<TNative\>:** Allows implicit conversion to a NativeArray of the specified Native type.
 - **Implicit conversion to T[]: **Allows implicit conversion to a managed array.
 
-#### IDisposable Implementation
+### IDisposable Implementation
 
 - **Dispose():** Disposes of the array.
 
-#### IEnumerable\<T\> Implementation
+### IEnumerable\<T\> Implementation
 
 - **GetEnumerator():** Returns an enumerator for the managed array.
 
-#### Finalizer
+### Finalizer
 
 - **~SharedArray():** Disposes of the array in the finalizer.
 
-### SharedArray\<T\>
+## SharedArray\<T\>
 
-#### Constructors
+### Constructors
 
 - **SharedArray(T[] managed):** Initializes the SharedArray with a managed array.
 - **SharedArray(int size):** Initializes the SharedArray with a specified size.
 
-#### Implicit Conversion
+### Implicit Conversion
 
 - **Implicit conversion to NativeArray\<T\>:** Allows implicit conversion to a NativeArray.
 
-#### Methods
+### Methods
 
 - **Initialize(T[] managed):** Initializes the SharedArray with a managed array.
 
-#### Inheritance
+### Inheritance
 
 - **Inherits from SharedArray\<T, T\>:** Inherits the shared functionality with a native type matching the source type.
 
