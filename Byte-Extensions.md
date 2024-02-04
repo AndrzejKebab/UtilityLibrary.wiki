@@ -2,6 +2,26 @@
 
 This utility library provides extension methods for byte operations, allowing you to perform various checks and conversions on byte values.
 
+## `PercentageOf`
+
+Calculates the percentage of a byte value relative to another byte value.
+
+```csharp
+byte part = // initialize your byte value;
+byte whole = // initialize your byte value;
+
+float percentage = part.PercentageOf(whole);
+```
+
+**Parameters:** 
+
+- `part`: The byte value for which the percentage is calculated.
+- `whole`: The byte value representing the whole or total.
+
+**Returns:**
+
+- `percentage`: A `float` value representing the percentage of the `part` relative to the `whole`.
+
 ## IsEven
 
 ### `IsEven`
