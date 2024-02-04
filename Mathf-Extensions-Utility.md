@@ -52,7 +52,7 @@ public class MathfExtensionsExample : MonoBehaviour
         long minValueLong = MathfExtensions.Min(5L, 10L, 3L);
         long maxValueLong = MathfExtensions.Max(5L, 10L, 3L);
 
-        // Additional examples for other types
+        // etc...
     }
 }
 ```
