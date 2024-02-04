@@ -2,34 +2,34 @@
 
 ## `GetMaxValue`
 
-Gets the maximum value of a MinMaxCurve.
+Gets the maximum value of the MinMaxCurve.
 
 ```csharp
-ParticleSystem.MinMaxCurve minMaxCurve = // initialize your MinMaxCurve
-float maxValue = minMaxCurve.GetMaxValue();
+// Example usage
+ParticleSystem.MinMaxCurve myCurve = /* Instantiate or reference a MinMaxCurve */;
+float maxValue = myCurve.GetMaxValue();
+Debug.Log($"Maximum value of the MinMaxCurve: {maxValue}");
 ```
 
-**Parameters:** 
-
-- `minMaxCurve`: The MinMaxCurve instance.
+**Parameters:**
+- `minMaxCurve` (ParticleSystem.MinMaxCurve): The MinMaxCurve to get the maximum value from.
 
 **Returns:**
-
-- `maxValue`: The maximum value of the MinMaxCurve.
+- float: The maximum value of the MinMaxCurve.
 
 ## `GetMinValue`
 
-Gets the minimum value of a MinMaxCurve.
+Gets the minimum value of the MinMaxCurve.
 
 ```csharp
-ParticleSystem.MinMaxCurve minMaxCurve = // initialize your MinMaxCurve
-float minValue = minMaxCurve.GetMinValue();
+// Example usage
+ParticleSystem.MinMaxCurve myCurve = /* Instantiate or reference a MinMaxCurve */;
+float minValue = myCurve.GetMinValue();
+Debug.Log($"Minimum value of the MinMaxCurve: {minValue}");
 ```
 
-**Parameters:** 
-
-- `minMaxCurve`: The MinMaxCurve instance.
+**Parameters:**
+- `minMaxCurve` (ParticleSystem.MinMaxCurve): The MinMaxCurve to get the minimum value from.
 
 **Returns:**
-
-- `minValue`: The minimum value of the MinMaxCurve.
+- float: The minimum value of the MinMaxCurve.
