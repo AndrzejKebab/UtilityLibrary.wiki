@@ -58,3 +58,28 @@ Debug.Log($"Material at index {materialIndex}: {material}");
 
 **Returns:**
 - Material: The material at the specified index, or null if the index is out of range.
+
+## `EnableZWrite`
+
+Enables ZWrite for materials in this Renderer that have a '_Color' property. This allows the materials to write to the Z buffer, affecting subsequent rendering, especially useful for correct layering of transparent objects.
+
+```csharp
+Renderer myRenderer = GetComponent<Renderer>();
+myRenderer.EnableZWrite();
+```
+
+**Parameters:**
+- `renderer`: The Renderer instance to enable ZWrite.
+
+
+## `DisableZWrite`
+
+Disables ZWrite for materials in this Renderer that have a '_Color' property. This prevents the materials from writing to the Z buffer, which can be desirable in some cases to avoid occlusion of subsequent rendering, especially for semi-transparent or layered objects.
+
+```csharp
+Renderer myRenderer = GetComponent<Renderer>();
+myRenderer.DisableZWrite();
+```
+
+**Parameters:**
+- `renderer`: The Renderer instance to disable ZWrite.
