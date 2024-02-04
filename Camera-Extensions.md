@@ -1,5 +1,24 @@
 # UtilityLibrary.Unity.Runtime
 
+## Viewport
+
+### `GetViewportExtentsWithMargin`
+
+Calculates and returns viewport extents with an optional margin. Useful for calculating a frustum for culling.
+It calculates and returns the viewport extents based on the camera's field of view and aspect ratio. An optional margin can be applied to the extents.
+
+```csharp
+Camera myCamera = GetComponent<Camera>();
+Vector2 viewportExtents = myCamera.GetViewportExtentsWithMargin(new Vector2(0.2f, 0.2f));
+```
+
+**Parameters:**
+- `camera`: The camera object this method extends.
+- `viewportMargin` (Optional): Margin to be applied to viewport extents. Default is `0.2, 0.2`.
+
+**Returns:**
+- `Vector2`: Viewport extents as a Vector2 after applying the margin.
+
 ## Coordinate Conversion
 
 ### `ScreenToWorldPointIgnoreDeep`
@@ -26,9 +45,6 @@ Calculates the size of a meter in pixels for an orthographic camera.
 float meterPerPixel = orthographicCamera.MetersPerPixel();
 ```
 
-**Parameters:** 
-- No parameters.
-
 **Returns:**
 - `{float}`: The size of a meter in pixels.
 
@@ -39,9 +55,6 @@ Calculates the size of a pixel in meters for an orthographic camera.
 ```csharp
 float pixelPerMeter = orthographicCamera.PixelsPerMeter();
 ```
-
-**Parameters:** 
-- No parameters.
 
 **Returns:**
 - `{float}`: The size of a pixel in meters.
@@ -134,9 +147,6 @@ Gets the parameters of the Z buffer for the camera.
 ```csharp
 Vector4 zBufferParams = camera.GetZBufferParams();
 ```
-
-**Parameters:** 
-- No parameters.
 
 **Returns:**
 - `{Vector4}`: The parameters of the Z buffer.
