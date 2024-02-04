@@ -83,7 +83,7 @@ void HandleValueChange(int newValue)
 
 This class provides a flexible and generic way to implement the observer pattern in Unity applications, allowing for reactive responses to changing values.
 
-# Singleton\<T\> Class
+## Singleton\<T\> Class
 
 The `Singleton<T>` class is a generic singleton pattern implementation for Unity, ensuring that only one instance of a component of type `T` exists in the scene. This class provides flexibility in obtaining or creating the singleton instance.
 
