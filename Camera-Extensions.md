@@ -9,7 +9,7 @@ It calculates and returns the viewport extents based on the camera's field of vi
 
 ```csharp
 Camera myCamera = GetComponent<Camera>();
-Vector2 viewportExtents = myCamera.GetViewportExtentsWithMargin(new Vector2(0.2f, 0.2f));
+Vector2 viewportExtents = myCamera.GetViewportExtentsWithMargin(new Vector2(0.5f, 0.5f));
 ```
 
 **Parameters:**
