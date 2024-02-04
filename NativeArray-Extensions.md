@@ -13,7 +13,7 @@ int x = 1;
 int y = 0;
 
 int result = array.GetAtFlatIndex(width, x, y);
-// Output: 3
+// Output: 2
 ```
 
 **Parameters:** 
@@ -40,7 +40,7 @@ int y = 0;
 int z = 1;
 
 int result = array.GetAtFlatIndex(width, height, x, y, z);
-// Output: 7
+// Output: 6
 ```
 
 **Parameters:** 
@@ -68,7 +68,7 @@ int y = 0;
 int z = 1;
 
 int result = array.GetAtFlatIndex(size, x, y, z);
-// Output: 7
+// Output: 6
 ```
 
 **Parameters:** 
