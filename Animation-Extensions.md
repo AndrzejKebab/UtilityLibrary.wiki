@@ -9,8 +9,6 @@ The **Animation Extensions** in this utility library provide a range of methods 
    - [Resume Animation](#resume-animation)
    - [Is Playing](#is-playing)
 
-## Extension Methods
-
 ### Play Animation
 
 ```csharp
