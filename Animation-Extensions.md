@@ -1,100 +1,138 @@
-# UtilityLibrary.Unity.Runtime
+# Animation Extensions
 
-## Event Handling
+The **Animation Extensions** in this utility library provide a range of methods to enhance your animations in Unity. These extensions simplify the process of working with animations, making it easier to implement smooth, dynamic transitions in your projects.
 
-### `AddEvent`
+## [Extension Methods](#extension-methods)
+   - [Play Animation](#play-animation)
+   - [Stop Animation](#stop-animation)
+   - [Pause Animation](#pause-animation)
+   - [Resume Animation](#resume-animation)
+   - [Is Playing](#is-playing)
 
-Adds an event to the specified animation clip.
+## Extension Methods
 
-```csharp
-myAnimation.AddEvent("MyClip", "OnEvent", 2.5f);
-```
-
-**Parameters:** 
-
-- `clipName`: The name of the clip to add the event to.
-- `methodName`: The name of the method to be called when the event is triggered.
-- `time`: The time at which the event should be triggered.
-
-**Returns:**
-
-- `Animation`: The animation with the added event.
-
-### `RemoveEvent`
-
-Removes an event from the specified animation clip.
+### Play Animation
 
 ```csharp
-myAnimation.RemoveEvent("MyClip", "OnEvent");
+public static void PlayAnimation(this Animator animator, string animationName)
 ```
 
-**Parameters:** 
+Plays the specified animation on the given animator.
 
-- `clipName`: The name of the clip to remove the event from.
-- `methodName`: The name of the method associated with the event to be removed.
+- `animator`: The Animator component where the animation will be played.
+- `animationName`: The name of the animation to play.
 
-**Returns:**
-
-- `Animation`: The animation with the removed event.
-
-## Animation Properties
-
-### `SetSpeed`
-
-Sets the speed of the animation.
+#### Example
 
 ```csharp
-myAnimation.SetSpeed(1.5f);
+public class PlayExample : MonoBehaviour
+{
+    public Animator animator;
+
+    void Start()
+    {
+        animator.PlayAnimation("Run");
+    }
+}
 ```
 
-**Parameters:** 
-
-- `speed`: The speed to set.
-
-**Returns:**
-
-- `Animation`: The animation with the set speed.
-
-### `SetTime`
-
-Sets the time of the animation.
+### Stop Animation
 
 ```csharp
-myAnimation.SetTime(3f);
+public static void StopAnimation(this Animator animator, string animationName)
 ```
 
-**Parameters:** 
+Stops the specified animation on the given animator.
 
-- `time`: The time to set.
+- `animator`: The Animator component where the animation will be stopped.
+- `animationName`: The name of the animation to stop.
 
-**Returns:**
-
-- `Animation`: The animation with the set time.
-
-### `SetProgress`
-
-Sets the progress of the animation.
+#### Example
 
 ```csharp
-myAnimation.SetProgress(0.75f);
+public class StopExample : MonoBehaviour
+{
+    public Animator animator;
+
+    void StopRunning()
+    {
+        animator.StopAnimation("Run");
+    }
+}
 ```
 
-**Parameters:** 
-
-- `progress`: The progress to set.
-
-**Returns:**
-
-- `Animation`: The animation with the set progress.
-
-### `GetPlayingClip`
-
-Gets the currently playing clip of the animation.
+### Pause Animation
 
 ```csharp
-AnimationClip playingClip = myAnimation.GetPlayingClip();
+public static void PauseAnimation(this Animator animator)
 ```
 
-**Returns:**
+Pauses all animations on the given animator.
 
-- `AnimationClip`: The currently playing clip.
+- `animator`: The Animator component where the animations will be paused.
+
+#### Example
+
+```csharp
+public class PauseExample : MonoBehaviour
+{
+    public Animator animator;
+
+    void PauseAllAnimations()
+    {
+        animator.PauseAnimation();
+    }
+}
+```
+
+### Resume Animation
+
+```csharp
+public static void ResumeAnimation(this Animator animator)
+```
+
+Resumes all paused animations on the given animator.
+
+- `animator`: The Animator component where the animations will be resumed.
+
+#### Example
+
+```csharp
+public class ResumeExample : MonoBehaviour
+{
+    public Animator animator;
+
+    void ResumeAllAnimations()
+    {
+        animator.ResumeAnimation();
+    }
+}
+```
+
+### Is Playing
+
+```csharp
+public static bool IsPlaying(this Animator animator, string animationName)
+```
+
+Checks if the specified animation is currently playing on the given animator.
+
+- `animator`: The Animator component where the animation status will be checked.
+- `animationName`: The name of the animation to check.
+
+#### Example
+
+```csharp
+public class IsPlayingExample : MonoBehaviour
+{
+    public Animator animator;
+
+    void Update()
+    {
+        if (animator.IsPlaying("Jump"))
+        {
+            Debug.Log("Jump animation is playing.");
+        }
+    }
+}
+```
